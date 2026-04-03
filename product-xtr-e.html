@@ -555,10 +555,32 @@
             margin-bottom: 1.5rem;
         }
 
+        .footer-contact-person {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 0.5rem 0.75rem;
+            padding: 1rem 1.5rem;
+            margin-bottom: 1rem;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .footer-contact-person .contact-divider {
+            color: rgba(255, 255, 255, 0.3);
+        }
+
+        [dir="rtl"] .footer-contact-person {
+            flex-direction: row-reverse;
+        }
+
         .footer-contact {
             font-size: 0.85rem;
             color: rgba(255, 255, 255, 0.5);
-            padding-top: 1.5rem;
+            padding-top: 1rem;
             border-top: 1px solid rgba(255, 255, 255, 0.1);
         }
 
@@ -979,8 +1001,15 @@
     <footer class="footer" id="contact">
         <div class="footer-company" data-i18n="footer_company">西安西恒电气科技有限公司</div>
         <div class="footer-slogan" data-i18n="footer_slogan">专业电气传动解决方案提供商</div>
+        <div class="footer-contact-person">
+            <span class="contact-name" data-i18n="contact_person">联系人：同红涛</span>
+            <span class="contact-divider">|</span>
+            <span class="contact-phone" data-i18n="contact_phone">电话：139 1179 7139</span>
+            <span class="contact-divider">|</span>
+            <span class="contact-wechat" data-i18n="contact_wechat">微信：thtlvp</span>
+        </div>
         <div class="footer-contact">
-            <p><span data-i18n="footer_address">地址：陕西省西安市</span> | <span data-i18n="footer_phone">电话：待补充</span> | <span data-i18n="footer_email">邮箱：待补充</span></p>
+            <p><span data-i18n="footer_address">地址：陕西省西安市</span></p>
         </div>
     </footer>
 
@@ -1048,9 +1077,10 @@
                 app8: "物流输送",
                 footer_company: "西安西恒电气科技有限公司",
                 footer_slogan: "专业电气传动解决方案提供商",
-                footer_address: "地址：陕西省西安市",
-                footer_phone: "电话：待补充",
-                footer_email: "邮箱：待补充"
+                contact_person: "联系人：同红涛",
+                contact_phone: "电话：139 1179 7139",
+                contact_wechat: "微信：thtlvp",
+                footer_address: "地址：陕西省西安市"
             },
             en: {
                 logo: "XIHENG Electric",
@@ -1110,9 +1140,10 @@
                 app8: "Logistics",
                 footer_company: "Xi'an Xiheng Electric Technology Co., Ltd.",
                 footer_slogan: "Professional Electrical Drive Solution Provider",
-                footer_address: "Address: Xi'an, Shaanxi Province",
-                footer_phone: "Tel: To be updated",
-                footer_email: "Email: To be updated"
+                contact_person: "Contact: Frank Tong",
+                contact_phone: "Tel: 139 1179 7139",
+                contact_wechat: "WeChat: thtlvp",
+                footer_address: "Address: Xi'an, Shaanxi Province"
             },
             ar: {
                 logo: "شيهنغ للكهرباء",
@@ -1172,9 +1203,10 @@
                 app8: "الخدمات اللوجستية",
                 footer_company: "شركة شيان شيهنغ للكهرباء والتكنولوجيا المحدودة",
                 footer_slogan: "مزود حلول أنظمة القيادة الكهربائية المحترف",
-                footer_address: "العنوان: شيان، مقاطعة شنشي",
-                footer_phone: "الهاتف: سيتم تحديثه",
-                footer_email: "البريد الإلكتروني: سيتم تحديثه"
+                contact_person: "جهة الاتصال: فرانك تونغ",
+                contact_phone: "الهاتف: 139 1179 7139",
+                contact_wechat: "وي شات: thtlvp",
+                footer_address: "العنوان: شيان، مقاطعة شنشي"
             },
             ru: {
                 logo: "Сихэн Электрик",
@@ -1234,9 +1266,10 @@
                 app8: "Логистика",
                 footer_company: "Сианьская компания электротехнологий «Сихэн»",
                 footer_slogan: "Профессиональный поставщик решений для электроприводов",
-                footer_address: "Адрес: г. Сиань, провинция Шэньси",
-                footer_phone: "Тел.: будет добавлен",
-                footer_email: "Email: будет добавлен"
+                contact_person: "Контакт: Франк Тонг",
+                contact_phone: "Тел: 139 1179 7139",
+                contact_wechat: "WeChat: thtlvp",
+                footer_address: "Адрес: г. Сиань, провинция Шэньси"
             },
             uz: {
                 logo: "Xiheng Elektr",
@@ -1296,9 +1329,10 @@
                 app8: "Logistika",
                 footer_company: "Xi'an Xiheng Elektr Texnologiyalari Kompaniyasi",
                 footer_slogan: "Professional elektr yuritma yechimlari provayderi",
-                footer_address: "Manzil: Xi'an, Shaanxi viloyati",
-                footer_phone: "Tel: qo'shiladi",
-                footer_email: "Email: qo'shiladi"
+                contact_person: "Aloqa: Frank Tong",
+                contact_phone: "Tel: 139 1179 7139",
+                contact_wechat: "WeChat: thtlvp",
+                footer_address: "Manzil: Xi'an, Shaanxi viloyati"
             }
         };
 
