@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XTRH-E高压固态软起动柜 - 西安西恒电气科技有限公司</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root { --primary-color: #2563eb; --primary-dark: #1d4ed8; --text-dark: #1f2937; --text-gray: #6b7280; --bg-light: #f3f4f6; --white: #ffffff; --card-shadow: 0 4px 20px rgba(0, 0, 0, 0.08); --radius: 16px; --transition: all 0.3s ease; --navbar-bg: rgba(255, 255, 255, 0.75); --navbar-bg-scrolled: rgba(255, 255, 255, 0.95); }
+        html { scroll-behavior: smooth; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; line-height: 1.6; color: var(--text-dark); background: linear-gradient(135deg, #f0f4f8 0%, #e2e8f0 100%); min-height: 100vh; }
+        [dir="rtl"] { direction: rtl; text-align: right; }
+        [dir="rtl"] .nav-links { flex-direction: row-reverse; }
+        [dir="rtl"] .feature-item { flex-direction: row-reverse; }
+        [dir="rtl"] .feature-icon { margin-right: 0; margin-left: 1rem; }
+        [dir="rtl"] .spec-table th, [dir="rtl"] .spec-table td { text-align: right; }
+        [dir="rtl"] .lang-selector { margin-left: 0; margin-right: 1rem; }
+        [dir="rtl"] .back-to-top { left: 20px; right: auto; }
+        [dir="rtl"] .breadcrumb { flex-direction: row-reverse; }
+        [dir="rtl"] .breadcrumb-separator { transform: rotate(180deg); }
+        [lang="ar"] { font-family: 'Segoe UI', Tahoma, 'Arial', sans-serif; }
+        .navbar { position: fixed; top: 0; left: 0; right: 0; height: 70px; background: var(--navbar-bg); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-bottom: 1px solid rgba(255, 255, 255, 0.3); z-index: 1000; display: flex; align-items: center; justify-content: space-between; padding: 0 5%; box-shadow: 0 2px 20px rgba(0, 0, 0, 0.05); transition: all 0.3s ease; }
+        .navbar.scrolled { background: var(--navbar-bg-scrolled); box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1); }
+        .nav-left { display: flex; align-items: center; gap: 1rem; }
+        .logo { font-size: 1.4rem; font-weight: 700; color: var(--primary-color); letter-spacing: -0.5px; text-decoration: none; }
+        .nav-right { display: flex; align-items: center; gap: 1.5rem; }
+        .nav-links { display: flex; gap: 2rem; list-style: none; }
+        .nav-links a { text-decoration: none; color: var(--text-dark); font-weight: 500; font-size: 0.95rem; padding: 0.5rem 1rem; border-radius: 8px; transition: var(--transition); }
+        .nav-links a:hover { color: var(--primary-color); background: rgba(37, 99, 235, 0.08); }
+        .back-home { display: flex; align-items: center; gap: 0.5rem; text-decoration: none; color: var(--text-gray); font-size: 0.9rem; padding: 0.4rem 0.8rem; border-radius: 8px; transition: var(--transition); }
+        .back-home:hover { color: var(--primary-color); background: rgba(37, 99, 235, 0.08); }
+        .lang-selector { position: relative; margin-left: 1rem; }
+        .lang-btn { display: flex; align-items: center; gap: 0.5rem; padding: 0.5rem 0.75rem; background: rgba(37, 99, 235, 0.08); border: 1px solid rgba(37, 99, 235, 0.2); border-radius: 8px; cursor: pointer; font-size: 0.9rem; color: var(--text-dark); transition: var(--transition); }
+        .lang-btn:hover { background: rgba(37, 99, 235, 0.15); }
+        .lang-btn .flag { font-size: 1.1rem; }
+        .lang-btn .arrow { font-size: 0.7rem; transition: transform 0.2s ease; }
+        .lang-selector.open .lang-btn .arrow { transform: rotate(180deg); }
+        .lang-dropdown { position: absolute; top: calc(100% + 8px); right: 0; min-width: 180px; background: var(--white); border-radius: 12px; box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15); opacity: 0; visibility: hidden; transform: translateY(-10px); transition: all 0.2s ease; overflow: hidden; z-index: 1001; }
+        [dir="rtl"] .lang-dropdown { right: auto; left: 0; }
+        .lang-selector.open .lang-dropdown { opacity: 1; visibility: visible; transform: translateY(0); }
+        .lang-option { display: flex; align-items: center; gap: 0.75rem; padding: 0.75rem 1rem; cursor: pointer; transition: background 0.15s ease; }
+        .lang-option:hover { background: rgba(37, 99, 235, 0.08); }
+        .lang-option.active { background: rgba(37, 99, 235, 0.12); color: var(--primary-color); }
+        .lang-option .flag { font-size: 1.2rem; }
+        .lang-option .lang-name { font-size: 0.9rem; }
+        .breadcrumb-container { padding-top: 90px; padding-left: 5%; padding-right: 5%; }
+        .breadcrumb { display: flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; color: var(--text-gray); }
+        .breadcrumb a { color: var(--text-gray); text-decoration: none; transition: color 0.2s ease; }
+        .breadcrumb a:hover { color: var(--primary-color); }
+        .breadcrumb-separator { color: #d1d5db; }
+        .breadcrumb-current { color: var(--text-dark); font-weight: 500; }
+        .product-detail { max-width: 1200px; margin: 0 auto; padding: 30px 5% 80px; }
+        .product-header { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; margin-bottom: 3rem; }
+        .product-image-container { background: var(--white); border-radius: var(--radius); padding: 2rem; box-shadow: var(--card-shadow); display: flex; align-items: center; justify-content: center; }
+        .product-image { max-width: 100%; max-height: 400px; object-fit: contain; border-radius: 8px; }
+        .placeholder-image { width: 100%; height: 300px; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #e0e7ff 0%, #c7d2fe 100%); color: var(--primary-color); font-weight: 500; font-size: 1rem; border-radius: 8px; }
+        .product-info { display: flex; flex-direction: column; justify-content: center; }
+        .product-title { font-size: 2rem; font-weight: 700; color: var(--text-dark); margin-bottom: 0.5rem; }
+        .product-subtitle { font-size: 1.1rem; color: var(--text-gray); margin-bottom: 1.5rem; }
+        .product-desc { font-size: 1rem; color: var(--text-gray); line-height: 1.8; margin-bottom: 2rem; }
+        .action-buttons { display: flex; gap: 1rem; flex-wrap: wrap; }
+        .btn { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.75rem 1.5rem; border-radius: 10px; font-size: 0.95rem; font-weight: 500; text-decoration: none; transition: var(--transition); cursor: pointer; border: none; }
+        .btn-primary { background: var(--primary-color); color: var(--white); }
+        .btn-primary:hover { background: var(--primary-dark); transform: translateY(-2px); }
+        .btn-secondary { background: var(--white); color: var(--text-dark); border: 1px solid #e5e7eb; }
+        .btn-secondary:hover { border-color: var(--primary-color); color: var(--primary-color); }
+        .detail-card { background: var(--white); border-radius: var(--radius); padding: 2rem; margin-bottom: 2rem; box-shadow: var(--card-shadow); }
+        .detail-card-title { font-size: 1.3rem; font-weight: 600; color: var(--text-dark); margin-bottom: 1.5rem; padding-bottom: 0.75rem; border-bottom: 2px solid var(--bg-light); }
+        .detail-card-title::before { content: ''; display: inline-block; width: 4px; height: 1.2rem; background: var(--primary-color); margin-right: 0.75rem; vertical-align: middle; border-radius: 2px; }
+        [dir="rtl"] .detail-card-title::before { margin-right: 0; margin-left: 0.75rem; }
+        .features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+        .feature-item { display: flex; align-items: flex-start; gap: 1rem; }
+        .feature-icon { flex-shrink: 0; width: 48px; height: 48px; background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; }
+        .feature-content h4 { font-size: 1rem; font-weight: 600; color: var(--text-dark); margin-bottom: 0.25rem; }
+        .feature-content p { font-size: 0.85rem; color: var(--text-gray); line-height: 1.5; }
+        .spec-table-container { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+        .spec-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+        .spec-table th, .spec-table td { padding: 1rem; text-align: left; border-bottom: 1px solid #e5e7eb; }
+        .spec-table th { background: var(--bg-light); font-weight: 600; color: var(--text-dark); white-space: nowrap; }
+        .spec-table tr:hover { background: rgba(37, 99, 235, 0.02); }
+        .spec-table td { color: var(--text-gray); }
+        .spec-group-header { background: #eff6ff !important; color: var(--primary-color) !important; font-weight: 600; }
+        .applications-list { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+        .application-item { display: flex; align-items: center; gap: 0.75rem; padding: 1rem; background: var(--bg-light); border-radius: 10px; transition: var(--transition); }
+        .application-item:hover { background: #dbeafe; }
+        .application-item .icon { font-size: 1.5rem; }
+        .application-item span { font-size: 0.9rem; font-weight: 500; color: var(--text-dark); }
+        .footer { background: var(--text-dark); color: var(--white); padding: 50px 5%; text-align: center; }
+        .footer-company { font-size: 1.3rem; font-weight: 600; margin-bottom: 0.75rem; }
+        .footer-slogan { font-size: 1rem; color: rgba(255, 255, 255, 0.7); margin-bottom: 1.5rem; }
+        .footer-contact { font-size: 0.85rem; color: rgba(255, 255, 255, 0.5); padding-top: 1.5rem; border-top: 1px solid rgba(255, 255, 255, 0.1); }
+        .back-to-top { position: fixed; bottom: 30px; right: 20px; width: 50px; height: 50px; background: var(--primary-color); color: var(--white); border: none; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; box-shadow: 0 4px 20px rgba(37, 99, 235, 0.3); opacity: 0; visibility: hidden; transform: translateY(20px); transition: all 0.3s ease; z-index: 999; }
+        .back-to-top.visible { opacity: 1; visibility: visible; transform: translateY(0); }
+        .back-to-top:hover { background: var(--primary-dark); transform: translateY(-3px); }
+        .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+        @media (max-width: 1023px) { .product-header { grid-template-columns: 1fr; gap: 2rem; } .features-grid { grid-template-columns: repeat(2, 1fr); } .applications-list { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 768px) { .navbar { height: 60px; padding: 0 4%; } .logo { font-size: 1.2rem; } .nav-right { gap: 0.5rem; } .nav-links { display: none; } .lang-btn { padding: 0.4rem 0.6rem; font-size: 0.8rem; } .lang-btn .lang-text { display: none; } .breadcrumb-container { padding-top: 80px; } .product-detail { padding: 20px 4% 60px; } .product-title { font-size: 1.5rem; } .product-image-container { padding: 1rem; } .product-image { max-height: 280px; } .detail-card { padding: 1.5rem; } .features-grid { grid-template-columns: 1fr; } .applications-list { grid-template-columns: 1fr; } .spec-table th, .spec-table td { padding: 0.75rem; font-size: 0.85rem; } .action-buttons { flex-direction: column; } .btn { justify-content: center; } .back-to-top { width: 44px; height: 44px; bottom: 20px; right: 15px; } }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-left"><a href="index.html" class="logo" data-i18n="logo">西恒电气</a></div>
+        <div class="nav-right">
+            <a href="index.html" class="back-home"><span>←</span><span data-i18n="back_home">返回首页</span></a>
+            <ul class="nav-links">
+                <li><a href="index.html#products" data-i18n="nav_products">产品中心</a></li>
+                <li><a href="index.html#contact" data-i18n="nav_contact">联系我们</a></li>
+            </ul>
+            <div class="lang-selector" id="langSelector">
+                <button class="lang-btn" id="langBtn"><span class="flag" id="currentFlag">🇨🇳</span><span class="lang-text" id="currentLangName">中文</span><span class="arrow">▼</span></button>
+                <div class="lang-dropdown" id="langDropdown">
+                    <div class="lang-option" data-lang="zh"><span class="flag">🇨🇳</span><span class="lang-name">中文</span></div>
+                    <div class="lang-option" data-lang="en"><span class="flag">🇬🇧</span><span class="lang-name">English</span></div>
+                    <div class="lang-option" data-lang="ar"><span class="flag">🇸🇦</span><span class="lang-name">العربية</span></div>
+                    <div class="lang-option" data-lang="ru"><span class="flag">🇷🇺</span><span class="lang-name">Русский</span></div>
+                    <div class="lang-option" data-lang="uz"><span class="flag">🇺🇿</span><span class="lang-name">O'zbek</span></div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="breadcrumb-container">
+        <div class="breadcrumb">
+            <a href="index.html" data-i18n="breadcrumb_home">首页</a>
+            <span class="breadcrumb-separator">›</span>
+            <a href="index.html#products" data-i18n="breadcrumb_products">产品中心</a>
+            <span class="breadcrumb-separator">›</span>
+            <span class="breadcrumb-current" data-i18n="product_title">XTRH-E高压固态软起动柜</span>
+        </div>
+    </div>
+
+    <main class="product-detail">
+        <div class="product-header reveal">
+            <div class="product-image-container">
+                <!-- TODO: 请将 XTRH-E 产品图片命名为 xtrh-e.jpg 放入 images 文件夹 -->
+                <div class="placeholder-image" data-i18n="placeholder_text">XTRH-E 产品图片待添加</div>
+            </div>
+            <div class="product-info">
+                <h1 class="product-title" data-i18n="product_title">XTRH-E高压固态软起动柜</h1>
+                <p class="product-subtitle" data-i18n="product_subtitle">一体机高压电机软起动装置</p>
+                <p class="product-desc" data-i18n="product_desc_full">XTRH-E高压固态软起动柜是一体化设计的高压电机软起动设备，内置高压真空断路器，集成度高，安装调试便捷。将软起动单元与断路器柜合二为一，大大减少了柜体数量和占地面积，简化了外部接线，降低了故障率。适用于3kV、6kV、10kV电压等级的大功率电机软起动控制，是电厂、矿山、石化等行业的理想选择。</p>
+                <div class="action-buttons">
+                    <a href="docs/西恒电气电气拖动综合样本V22-2.pdf" class="btn btn-primary" download><span>📥</span><span data-i18n="btn_download">下载产品资料</span></a>
+                    <a href="index.html#contact" class="btn btn-secondary"><span>📞</span><span data-i18n="btn_inquiry">技术咨询</span></a>
+                </div>
+            </div>
+        </div>
+
+        <div class="detail-card reveal">
+            <h2 class="detail-card-title" data-i18n="section_features">产品特点</h2>
+            <div class="features-grid">
+                <div class="feature-item"><div class="feature-icon">🏗️</div><div class="feature-content"><h4 data-i18n="feature1_title">一体机设计</h4><p data-i18n="feature1_desc">内置断路器，集成软起动与开关柜功能</p></div></div>
+                <div class="feature-item"><div class="feature-icon">📐</div><div class="feature-content"><h4 data-i18n="feature2_title">节省空间</h4><p data-i18n="feature2_desc">减少柜体数量，降低占地面积</p></div></div>
+                <div class="feature-item"><div class="feature-icon">🔌</div><div class="feature-content"><h4 data-i18n="feature3_title">简化接线</h4><p data-i18n="feature3_desc">减少外部接线，降低故障率</p></div></div>
+                <div class="feature-item"><div class="feature-icon">⚡</div><div class="feature-content"><h4 data-i18n="feature4_title">高压等级</h4><p data-i18n="feature4_desc">适用3kV、6kV、10kV电压等级</p></div></div>
+                <div class="feature-item"><div class="feature-icon">🔧</div><div class="feature-content"><h4 data-i18n="feature5_title">安装便捷</h4><p data-i18n="feature5_desc">出厂调试完成，现场快速投运</p></div></div>
+                <div class="feature-item"><div class="feature-icon">🛡️</div><div class="feature-content"><h4 data-i18n="feature6_title">多重保护</h4><p data-i18n="feature6_desc">完善的高压保护系统</p></div></div>
+            </div>
+        </div>
+
+        <div class="detail-card reveal">
+            <h2 class="detail-card-title" data-i18n="section_specs">技术规格</h2>
+            <div class="spec-table-container">
+                <table class="spec-table">
+                    <thead><tr><th colspan="2" class="spec-group-header" data-i18n="spec_group_basic">基本参数</th></tr></thead>
+                    <tbody>
+                        <tr><th data-i18n="spec_model">产品型号</th><td>XTRH-E 系列</td></tr>
+                        <tr><th data-i18n="spec_voltage">额定电压</th><td>3kV / 6kV / 10kV</td></tr>
+                        <tr><th data-i18n="spec_power">适配功率</th><td>200kW ~ 15000kW</td></tr>
+                        <tr><th data-i18n="spec_breaker">内置断路器</th><td data-i18n="spec_breaker_value">高压真空断路器</td></tr>
+                        <tr><th data-i18n="spec_structure">结构形式</th><td data-i18n="spec_structure_value">一体化柜体</td></tr>
+                    </tbody>
+                    <thead><tr><th colspan="2" class="spec-group-header" data-i18n="spec_group_control">控制参数</th></tr></thead>
+                    <tbody>
+                        <tr><th data-i18n="spec_start_mode">起动方式</th><td data-i18n="spec_start_mode_value">斜坡起动、限流起动、突跳起动</td></tr>
+                        <tr><th data-i18n="spec_start_time">起动时间</th><td>0.5s ~ 120s 可调</td></tr>
+                        <tr><th data-i18n="spec_current_limit">限流倍数</th><td>1.5 ~ 4.0 Ie 可调</td></tr>
+                    </tbody>
+                    <thead><tr><th colspan="2" class="spec-group-header" data-i18n="spec_group_protection">保护功能</th></tr></thead>
+                    <tbody>
+                        <tr><th data-i18n="spec_protection">保护类型</th><td data-i18n="spec_protection_value">过流、过压、欠压、缺相、接地、过热保护</td></tr>
+                        <tr><th data-i18n="spec_ip">防护等级</th><td>IP54</td></tr>
+                        <tr><th data-i18n="spec_comm">通讯接口</th><td>RS485 / 以太网</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="detail-card reveal">
+            <h2 class="detail-card-title" data-i18n="section_applications">应用领域</h2>
+            <div class="applications-list">
+                <div class="application-item"><span class="icon">🔋</span><span data-i18n="app1">火力发电</span></div>
+                <div class="application-item"><span class="icon">🚜</span><span data-i18n="app2">矿山开采</span></div>
+                <div class="application-item"><span class="icon">🏭</span><span data-i18n="app3">石油化工</span></div>
+                <div class="application-item"><span class="icon">⚙️</span><span data-i18n="app4">冶金钢铁</span></div>
+                <div class="application-item"><span class="icon">🚰</span><span data-i18n="app5">供水排水</span></div>
+                <div class="application-item"><span class="icon">🏗️</span><span data-i18n="app6">水泥建材</span></div>
+                <div class="application-item"><span class="icon">💨</span><span data-i18n="app7">天然气</span></div>
+                <div class="application-item"><span class="icon">🔌</span><span data-i18n="app8">变电站</span></div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer" id="contact">
+        <div class="footer-company" data-i18n="footer_company">西安西恒电气科技有限公司</div>
+        <div class="footer-slogan" data-i18n="footer_slogan">专业电气传动解决方案提供商</div>
+        <div class="footer-contact"><p><span data-i18n="footer_address">地址：陕西省西安市</span> | <span data-i18n="footer_phone">电话：待补充</span> | <span data-i18n="footer_email">邮箱：待补充</span></p></div>
+    </footer>
+
+    <button class="back-to-top" id="backToTop">↑</button>
+
+    <script>
+        const translations = {
+            zh: { logo: "西恒电气", back_home: "返回首页", nav_products: "产品中心", nav_contact: "联系我们", breadcrumb_home: "首页", breadcrumb_products: "产品中心", product_title: "XTRH-E高压固态软起动柜", product_subtitle: "一体机高压电机软起动装置", product_desc_full: "XTRH-E高压固态软起动柜是一体化设计的高压电机软起动设备，内置高压真空断路器，集成度高，安装调试便捷。将软起动单元与断路器柜合二为一，大大减少了柜体数量和占地面积，简化了外部接线，降低了故障率。适用于3kV、6kV、10kV电压等级的大功率电机软起动控制，是电厂、矿山、石化等行业的理想选择。", placeholder_text: "XTRH-E 产品图片待添加", btn_download: "下载产品资料", btn_inquiry: "技术咨询", section_features: "产品特点", feature1_title: "一体机设计", feature1_desc: "内置断路器，集成软起动与开关柜功能", feature2_title: "节省空间", feature2_desc: "减少柜体数量，降低占地面积", feature3_title: "简化接线", feature3_desc: "减少外部接线，降低故障率", feature4_title: "高压等级", feature4_desc: "适用3kV、6kV、10kV电压等级", feature5_title: "安装便捷", feature5_desc: "出厂调试完成，现场快速投运", feature6_title: "多重保护", feature6_desc: "完善的高压保护系统", section_specs: "技术规格", spec_group_basic: "基本参数", spec_model: "产品型号", spec_voltage: "额定电压", spec_power: "适配功率", spec_breaker: "内置断路器", spec_breaker_value: "高压真空断路器", spec_structure: "结构形式", spec_structure_value: "一体化柜体", spec_group_control: "控制参数", spec_start_mode: "起动方式", spec_start_mode_value: "斜坡起动、限流起动、突跳起动", spec_start_time: "起动时间", spec_current_limit: "限流倍数", spec_group_protection: "保护功能", spec_protection: "保护类型", spec_protection_value: "过流、过压、欠压、缺相、接地、过热保护", spec_ip: "防护等级", spec_comm: "通讯接口", section_applications: "应用领域", app1: "火力发电", app2: "矿山开采", app3: "石油化工", app4: "冶金钢铁", app5: "供水排水", app6: "水泥建材", app7: "天然气", app8: "变电站", footer_company: "西安西恒电气科技有限公司", footer_slogan: "专业电气传动解决方案提供商", footer_address: "地址：陕西省西安市", footer_phone: "电话：待补充", footer_email: "邮箱：待补充" },
+            en: { logo: "XIHENG Electric", back_home: "Home", nav_products: "Products", nav_contact: "Contact", breadcrumb_home: "Home", breadcrumb_products: "Products", product_title: "XTRH-E High Voltage Solid-state Soft Starter Cabinet", product_subtitle: "Integrated High Voltage Motor Soft Starter", product_desc_full: "XTRH-E high voltage solid-state soft starter cabinet is an integrated high voltage motor soft start equipment with built-in high voltage vacuum circuit breaker. High integration, easy installation and commissioning. The soft start unit and circuit breaker cabinet are combined into one, greatly reducing the number of cabinets and floor space.", placeholder_text: "XTRH-E Image Coming Soon", btn_download: "Download Datasheet", btn_inquiry: "Technical Inquiry", section_features: "Key Features", feature1_title: "Integrated Design", feature1_desc: "Built-in circuit breaker, integrates soft start and switchgear", feature2_title: "Space Saving", feature2_desc: "Reduces cabinet count and floor space", feature3_title: "Simplified Wiring", feature3_desc: "Less external wiring, lower failure rate", feature4_title: "High Voltage Rating", feature4_desc: "Suitable for 3kV, 6kV, 10kV", feature5_title: "Easy Installation", feature5_desc: "Factory debugged, quick deployment", feature6_title: "Multiple Protection", feature6_desc: "Complete high voltage protection system", section_specs: "Technical Specifications", spec_group_basic: "Basic Parameters", spec_model: "Model", spec_voltage: "Rated Voltage", spec_power: "Power Range", spec_breaker: "Built-in Breaker", spec_breaker_value: "High voltage vacuum circuit breaker", spec_structure: "Structure", spec_structure_value: "Integrated cabinet", spec_group_control: "Control Parameters", spec_start_mode: "Start Mode", spec_start_mode_value: "Ramp start, current limit, kick start", spec_start_time: "Start Time", spec_current_limit: "Current Limit", spec_group_protection: "Protection Functions", spec_protection: "Protection Type", spec_protection_value: "Overcurrent, overvoltage, undervoltage, phase loss, ground, overheat protection", spec_ip: "IP Rating", spec_comm: "Communication Interface", section_applications: "Applications", app1: "Thermal Power", app2: "Mining", app3: "Petrochemical", app4: "Metallurgy", app5: "Water Supply", app6: "Cement", app7: "Natural Gas", app8: "Substation", footer_company: "Xi'an Xiheng Electric Technology Co., Ltd.", footer_slogan: "Professional Electrical Drive Solution Provider", footer_address: "Address: Xi'an, Shaanxi Province", footer_phone: "Tel: To be updated", footer_email: "Email: To be updated" },
+            ar: { logo: "شيهنغ للكهرباء", back_home: "الرئيسية", nav_products: "المنتجات", nav_contact: "اتصل بنا", breadcrumb_home: "الرئيسية", breadcrumb_products: "المنتجات", product_title: "خزانة مفتاح التشغيل الناعم الصلب للجهد العالي XTRH-E", product_subtitle: "جهاز بدء تشغيل ناعم متكامل للمحركات عالية الجهد", product_desc_full: "خزانة XTRH-E هي معدات بدء تشغيل ناعم متكاملة للمحركات عالية الجهد مع قاطع دائرة فراغ عالي الجهد مدمج. تكامل عالي، تركيب وتشغيل سهل.", placeholder_text: "صورة XTRH-E قريباً", btn_download: "تحميل البيانات", btn_inquiry: "استفسار فني", section_features: "المميزات الرئيسية", feature1_title: "تصميم متكامل", feature1_desc: "قاطع دائرة مدمج", feature2_title: "توفير المساحة", feature2_desc: "يقلل عدد الخزائن", feature3_title: "أسلاك مبسطة", feature3_desc: "أسلاك خارجية أقل", feature4_title: "جهد عالي", feature4_desc: "لـ 3kV، 6kV، 10kV", feature5_title: "تركيب سهل", feature5_desc: "تم تصحيحه في المصنع", feature6_title: "حماية متعددة", feature6_desc: "نظام حماية كامل", section_specs: "المواصفات الفنية", spec_group_basic: "المعلمات الأساسية", spec_model: "الموديل", spec_voltage: "الجهد المقنن", spec_power: "نطاق القدرة", spec_breaker: "القاطع المدمج", spec_breaker_value: "قاطع دائرة فراغ عالي الجهد", spec_structure: "الهيكل", spec_structure_value: "خزانة متكاملة", spec_group_control: "معلمات التحكم", spec_start_mode: "وضع البدء", spec_start_mode_value: "بدء المنحدر، تحديد التيار، القفزة", spec_start_time: "وقت البدء", spec_current_limit: "حد التيار", spec_group_protection: "وظائف الحماية", spec_protection: "نوع الحماية", spec_protection_value: "حماية شاملة", spec_ip: "درجة الحماية", spec_comm: "واجهة الاتصال", section_applications: "التطبيقات", app1: "محطات الطاقة", app2: "التعدين", app3: "البتروكيميائيات", app4: "المعادن", app5: "إمدادات المياه", app6: "الأسمنت", app7: "الغاز الطبيعي", app8: "محطات التحويل", footer_company: "شركة شيان شيهنغ للكهرباء والتكنولوجيا المحدودة", footer_slogan: "مزود حلول أنظمة القيادة الكهربائية المحترف", footer_address: "العنوان: شيان، مقاطعة شنشي", footer_phone: "الهاتف: سيتم تحديثه", footer_email: "البريد الإلكتروني: سيتم تحديثه" },
+            ru: { logo: "Сихэн Электрик", back_home: "Главная", nav_products: "Продукция", nav_contact: "Контакты", breadcrumb_home: "Главная", breadcrumb_products: "Продукция", product_title: "Шкаф тиристорного плавного пуска XTRH-E", product_subtitle: "Интегрированное устройство плавного пуска", product_desc_full: "Шкаф XTRH-E - это интегрированное устройство плавного пуска для высоковольтных двигателей со встроенным вакуумным выключателем высокого напряжения. Высокая интеграция, легкий монтаж.", placeholder_text: "Изображение XTRH-E скоро будет", btn_download: "Скачать документацию", btn_inquiry: "Техническая консультация", section_features: "Основные особенности", feature1_title: "Интегрированный дизайн", feature1_desc: "Встроенный выключатель", feature2_title: "Экономия места", feature2_desc: "Меньше шкафов", feature3_title: "Упрощенная разводка", feature3_desc: "Меньше внешних соединений", feature4_title: "Высокое напряжение", feature4_desc: "Для 3кВ, 6кВ, 10кВ", feature5_title: "Легкий монтаж", feature5_desc: "Заводская настройка", feature6_title: "Множественная защита", feature6_desc: "Полная система защиты", section_specs: "Технические характеристики", spec_group_basic: "Основные параметры", spec_model: "Модель", spec_voltage: "Номинальное напряжение", spec_power: "Диапазон мощности", spec_breaker: "Встроенный выключатель", spec_breaker_value: "Вакуумный выключатель ВН", spec_structure: "Конструкция", spec_structure_value: "Интегрированный шкаф", spec_group_control: "Параметры управления", spec_start_mode: "Режим пуска", spec_start_mode_value: "Рампа, ограничение тока, импульс", spec_start_time: "Время пуска", spec_current_limit: "Ограничение тока", spec_group_protection: "Функции защиты", spec_protection: "Тип защиты", spec_protection_value: "Комплексная защита", spec_ip: "Степень защиты", spec_comm: "Интерфейс связи", section_applications: "Области применения", app1: "Тепловая энергетика", app2: "Горное дело", app3: "Нефтехимия", app4: "Металлургия", app5: "Водоснабжение", app6: "Цемент", app7: "Природный газ", app8: "Подстанции", footer_company: "Сианьская компания электротехнологий «Сихэн»", footer_slogan: "Профессиональный поставщик решений для электроприводов", footer_address: "Адрес: г. Сиань, провинция Шэньси", footer_phone: "Тел.: будет добавлен", footer_email: "Email: будет добавлен" },
+            uz: { logo: "Xiheng Elektr", back_home: "Bosh sahifa", nav_products: "Mahsulotlar", nav_contact: "Aloqa", breadcrumb_home: "Bosh sahifa", breadcrumb_products: "Mahsulotlar", product_title: "XTRH-E yuqori kuchlanishli qattiq holatdagi yumshoq ishga tushirish shkafi", product_subtitle: "Integratsiyalashgan yuqori kuchlanishli motor yumshoq ishga tushirgich", product_desc_full: "XTRH-E shkafi - bu o'rnatilgan yuqori kuchlanishli vakuum uzgichli integratsiyalashgan yuqori kuchlanishli motor yumshoq ishga tushirish uskunasi.", placeholder_text: "XTRH-E rasmi tez orada", btn_download: "Hujjatni yuklab olish", btn_inquiry: "Texnik so'rov", section_features: "Asosiy xususiyatlar", feature1_title: "Integratsiyalashgan dizayn", feature1_desc: "O'rnatilgan uzgich", feature2_title: "Joy tejash", feature2_desc: "Kamroq shkaflar", feature3_title: "Soddalashtirilgan ulanish", feature3_desc: "Kamroq tashqi ulanishlar", feature4_title: "Yuqori kuchlanish", feature4_desc: "3kV, 6kV, 10kV uchun", feature5_title: "Oson o'rnatish", feature5_desc: "Zavod sozlamasi", feature6_title: "Ko'p himoya", feature6_desc: "To'liq himoya tizimi", section_specs: "Texnik xususiyatlar", spec_group_basic: "Asosiy parametrlar", spec_model: "Model", spec_voltage: "Nominal kuchlanish", spec_power: "Quvvat diapazoni", spec_breaker: "O'rnatilgan uzgich", spec_breaker_value: "Yuqori kuchlanishli vakuum uzgich", spec_structure: "Tuzilma", spec_structure_value: "Integratsiyalashgan shkaf", spec_group_control: "Boshqaruv parametrlari", spec_start_mode: "Ishga tushirish rejimi", spec_start_mode_value: "Rampa, oqim cheklash, tebranish", spec_start_time: "Ishga tushirish vaqti", spec_current_limit: "Oqim chegarasi", spec_group_protection: "Himoya funktsiyalari", spec_protection: "Himoya turi", spec_protection_value: "Keng qamrovli himoya", spec_ip: "Himoya darajasi", spec_comm: "Aloqa interfeysi", section_applications: "Qo'llash sohalari", app1: "Issiqlik elektr", app2: "Konchilik", app3: "Neftehim", app4: "Metallurgiya", app5: "Suv ta'minoti", app6: "Sement", app7: "Tabiiy gaz", app8: "Podstansiya", footer_company: "Xi'an Xiheng Elektr Texnologiyalari Kompaniyasi", footer_slogan: "Professional elektr yuritma yechimlari provayderi", footer_address: "Manzil: Xi'an, Shaanxi viloyati", footer_phone: "Tel: qo'shiladi", footer_email: "Email: qo'shiladi" }
+        };
+        const langConfig = { zh: { flag: '🇨🇳', name: '中文', dir: 'ltr' }, en: { flag: '🇬🇧', name: 'English', dir: 'ltr' }, ar: { flag: '🇸🇦', name: 'العربية', dir: 'rtl' }, ru: { flag: '🇷🇺', name: 'Русский', dir: 'ltr' }, uz: { flag: '🇺🇿', name: "O'zbek", dir: 'ltr' } };
+        const langSelector = document.getElementById('langSelector'); const langBtn = document.getElementById('langBtn'); const langDropdown = document.getElementById('langDropdown'); const currentFlag = document.getElementById('currentFlag'); const currentLangName = document.getElementById('currentLangName');
+        let currentLang = localStorage.getItem('preferredLang') || 'zh';
+        function setLanguage(lang) { currentLang = lang; localStorage.setItem('preferredLang', lang); document.documentElement.dir = langConfig[lang].dir; document.documentElement.lang = lang; currentFlag.textContent = langConfig[lang].flag; currentLangName.textContent = langConfig[lang].name; document.querySelectorAll('[data-i18n]').forEach(el => { const key = el.getAttribute('data-i18n'); if (translations[lang] && translations[lang][key]) { el.textContent = translations[lang][key]; } }); document.querySelectorAll('.lang-option').forEach(option => { option.classList.toggle('active', option.dataset.lang === lang); }); document.title = translations[lang].product_title + ' - ' + translations[lang].footer_company; }
+        langBtn.addEventListener('click', (e) => { e.stopPropagation(); langSelector.classList.toggle('open'); });
+        document.querySelectorAll('.lang-option').forEach(option => { option.addEventListener('click', () => { setLanguage(option.dataset.lang); langSelector.classList.remove('open'); }); });
+        document.addEventListener('click', () => { langSelector.classList.remove('open'); });
+        setLanguage(currentLang);
+        const observerOptions = { root: null, rootMargin: '0px', threshold: 0.1 };
+        const revealObserver = new IntersectionObserver((entries) => { entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('visible'); } }); }, observerOptions);
+        document.querySelectorAll('.reveal').forEach(el => { revealObserver.observe(el); });
+        const navbar = document.querySelector('.navbar');
+        function handleNavbarScroll() { if (window.scrollY > 50) { navbar.classList.add('scrolled'); } else { navbar.classList.remove('scrolled'); } }
+        window.addEventListener('scroll', handleNavbarScroll, { passive: true });
+        const backToTop = document.getElementById('backToTop');
+        function handleBackToTopVisibility() { if (window.scrollY > window.innerHeight * 0.5) { backToTop.classList.add('visible'); } else { backToTop.classList.remove('visible'); } }
+        window.addEventListener('scroll', handleBackToTopVisibility, { passive: true });
+        backToTop.addEventListener('click', () => { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+        handleNavbarScroll(); handleBackToTopVisibility();
+    </script>
+</body>
+</html>

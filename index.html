@@ -1,0 +1,1143 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>西安西恒电气科技有限公司 - 产品中心</title>
+    <style>
+        /* ==================== 基础样式重置 ==================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #2563eb;
+            --primary-dark: #1d4ed8;
+            --text-dark: #1f2937;
+            --text-gray: #6b7280;
+            --bg-light: #f3f4f6;
+            --white: #ffffff;
+            --card-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            --card-shadow-hover: 0 12px 40px rgba(0, 0, 0, 0.15);
+            --radius: 16px;
+            --transition: all 0.3s ease;
+            --navbar-bg: rgba(255, 255, 255, 0.75);
+            --navbar-bg-scrolled: rgba(255, 255, 255, 0.95);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background: linear-gradient(135deg, #f0f4f8 0%, #e2e8f0 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* ==================== RTL 支持（阿拉伯语） ==================== */
+        [dir="rtl"] {
+            direction: rtl;
+            text-align: right;
+        }
+
+        [dir="rtl"] .nav-links {
+            flex-direction: row-reverse;
+        }
+
+        [dir="rtl"] .card-features li {
+            padding-left: 0;
+            padding-right: 1.2rem;
+        }
+
+        [dir="rtl"] .card-features li::before {
+            left: auto;
+            right: 0;
+        }
+
+        [dir="rtl"] .lang-selector {
+            margin-left: 0;
+            margin-right: 1rem;
+        }
+
+        [dir="rtl"] .back-to-top {
+            left: 20px;
+            right: auto;
+        }
+
+        /* 阿拉伯语专用字体调整 */
+        [lang="ar"] {
+            font-family: 'Segoe UI', Tahoma, 'Arial', sans-serif;
+        }
+
+        /* ==================== 导航栏 - 毛玻璃效果 ==================== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 70px;
+            background: var(--navbar-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 5%;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .navbar.scrolled {
+            background: var(--navbar-bg-scrolled);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            letter-spacing: -0.5px;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            font-size: 0.95rem;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+            background: rgba(37, 99, 235, 0.08);
+        }
+
+        /* ==================== 语言选择器 ==================== */
+        .lang-selector {
+            position: relative;
+            margin-left: 1rem;
+        }
+
+        .lang-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 0.75rem;
+            background: rgba(37, 99, 235, 0.08);
+            border: 1px solid rgba(37, 99, 235, 0.2);
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            color: var(--text-dark);
+            transition: var(--transition);
+        }
+
+        .lang-btn:hover {
+            background: rgba(37, 99, 235, 0.15);
+        }
+
+        .lang-btn .flag {
+            font-size: 1.1rem;
+        }
+
+        .lang-btn .arrow {
+            font-size: 0.7rem;
+            transition: transform 0.2s ease;
+        }
+
+        .lang-selector.open .lang-btn .arrow {
+            transform: rotate(180deg);
+        }
+
+        .lang-dropdown {
+            position: absolute;
+            top: calc(100% + 8px);
+            right: 0;
+            min-width: 180px;
+            background: var(--white);
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: all 0.2s ease;
+            overflow: hidden;
+            z-index: 1001;
+        }
+
+        [dir="rtl"] .lang-dropdown {
+            right: auto;
+            left: 0;
+        }
+
+        .lang-selector.open .lang-dropdown {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .lang-option {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem 1rem;
+            cursor: pointer;
+            transition: background 0.15s ease;
+        }
+
+        .lang-option:hover {
+            background: rgba(37, 99, 235, 0.08);
+        }
+
+        .lang-option.active {
+            background: rgba(37, 99, 235, 0.12);
+            color: var(--primary-color);
+        }
+
+        .lang-option .flag {
+            font-size: 1.2rem;
+        }
+
+        .lang-option .lang-name {
+            font-size: 0.9rem;
+        }
+
+        /* ==================== Hero 区域 ==================== */
+        .hero {
+            padding: 140px 5% 60px;
+            text-align: center;
+            background: linear-gradient(180deg, rgba(37, 99, 235, 0.03) 0%, transparent 100%);
+        }
+
+        .hero h1 {
+            font-size: clamp(2rem, 5vw, 3rem);
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 1rem;
+            letter-spacing: -1px;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: var(--text-gray);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* ==================== 滚动渐现动画 ==================== */
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* 卡片依次出现的延迟 */
+        .product-card:nth-child(1) { transition-delay: 0s; }
+        .product-card:nth-child(2) { transition-delay: 0.1s; }
+        .product-card:nth-child(3) { transition-delay: 0.2s; }
+        .product-card:nth-child(4) { transition-delay: 0.3s; }
+        .product-card:nth-child(5) { transition-delay: 0.4s; }
+        .product-card:nth-child(6) { transition-delay: 0.5s; }
+
+        /* ==================== 产品网格 ==================== */
+        .products-section {
+            padding: 40px 5% 80px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: var(--primary-color);
+            margin: 1rem auto 0;
+            border-radius: 2px;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* ==================== 产品卡片 ==================== */
+        .product-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+            transition: transform 0.3s ease, box-shadow 0.3s ease, opacity 0.6s ease;
+        }
+
+        .card-link {
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        .card-more {
+            display: inline-block;
+            margin-top: 1rem;
+            font-size: 0.85rem;
+            color: var(--primary-color);
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .card-link:hover .card-more {
+            transform: translateX(5px);
+        }
+
+        [dir="rtl"] .card-link:hover .card-more {
+            transform: translateX(-5px);
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--card-shadow-hover);
+        }
+
+        .card-image {
+            width: 100%;
+            height: 220px;
+            overflow: hidden;
+            background: var(--bg-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .product-card:hover .card-image img {
+            transform: scale(1.05);
+        }
+
+        /* 占位图样式 */
+        .placeholder-image {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #e0e7ff 0%, #c7d2fe 100%);
+            color: var(--primary-color);
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        .card-content {
+            padding: 1.5rem;
+        }
+
+        .card-title {
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 0.75rem;
+        }
+
+        .card-desc {
+            font-size: 0.9rem;
+            color: var(--text-gray);
+            margin-bottom: 1rem;
+            line-height: 1.7;
+        }
+
+        .card-features {
+            list-style: none;
+            padding-top: 1rem;
+            border-top: 1px solid #e5e7eb;
+        }
+
+        .card-features li {
+            font-size: 0.85rem;
+            color: var(--text-gray);
+            padding: 0.35rem 0;
+            padding-left: 1.2rem;
+            position: relative;
+        }
+
+        .card-features li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 6px;
+            height: 6px;
+            background: var(--primary-color);
+            border-radius: 50%;
+        }
+
+        /* ==================== 页脚 ==================== */
+        .footer {
+            background: var(--text-dark);
+            color: var(--white);
+            padding: 50px 5%;
+            text-align: center;
+        }
+
+        .footer-company {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-slogan {
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-contact {
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.5);
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* ==================== 回到顶部按钮 ==================== */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            background: var(--primary-color);
+            color: var(--white);
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            box-shadow: 0 4px 20px rgba(37, 99, 235, 0.3);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px);
+            transition: all 0.3s ease;
+            z-index: 999;
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .back-to-top:hover {
+            background: var(--primary-dark);
+            transform: translateY(-3px);
+        }
+
+        /* ==================== 响应式设计 ==================== */
+        @media (max-width: 1023px) {
+            .products-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                height: 60px;
+                padding: 0 4%;
+            }
+
+            .logo {
+                font-size: 1.2rem;
+            }
+
+            .nav-right {
+                gap: 0.5rem;
+            }
+
+            .nav-links {
+                gap: 0.5rem;
+            }
+
+            .nav-links a {
+                padding: 0.4rem 0.8rem;
+                font-size: 0.85rem;
+            }
+
+            .lang-btn {
+                padding: 0.4rem 0.6rem;
+                font-size: 0.8rem;
+            }
+
+            .lang-btn .lang-text {
+                display: none;
+            }
+
+            .hero {
+                padding: 100px 4% 40px;
+            }
+
+            .hero h1 {
+                font-size: 1.75rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .products-section {
+                padding: 30px 4% 60px;
+            }
+
+            .section-title {
+                font-size: 1.5rem;
+            }
+
+            .products-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .card-image {
+                height: 200px;
+            }
+
+            .card-content {
+                padding: 1.25rem;
+            }
+
+            .footer {
+                padding: 40px 4%;
+            }
+
+            .footer-company {
+                font-size: 1.1rem;
+            }
+
+            .back-to-top {
+                width: 44px;
+                height: 44px;
+                bottom: 20px;
+                right: 15px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .nav-links {
+                gap: 0.25rem;
+            }
+
+            .nav-links a {
+                padding: 0.3rem 0.6rem;
+                font-size: 0.8rem;
+            }
+
+            .lang-selector {
+                margin-left: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="nav-left">
+            <div class="logo" data-i18n="logo">西恒电气</div>
+        </div>
+        <div class="nav-right">
+            <ul class="nav-links">
+                <li><a href="#products" data-i18n="nav_products">产品中心</a></li>
+                <li><a href="#contact" data-i18n="nav_contact">联系我们</a></li>
+            </ul>
+            <div class="lang-selector" id="langSelector">
+                <button class="lang-btn" id="langBtn">
+                    <span class="flag" id="currentFlag">🇨🇳</span>
+                    <span class="lang-text" id="currentLangName">中文</span>
+                    <span class="arrow">▼</span>
+                </button>
+                <div class="lang-dropdown" id="langDropdown">
+                    <div class="lang-option" data-lang="zh">
+                        <span class="flag">🇨🇳</span>
+                        <span class="lang-name">中文</span>
+                    </div>
+                    <div class="lang-option" data-lang="en">
+                        <span class="flag">🇬🇧</span>
+                        <span class="lang-name">English</span>
+                    </div>
+                    <div class="lang-option" data-lang="ar">
+                        <span class="flag">🇸🇦</span>
+                        <span class="lang-name">العربية</span>
+                    </div>
+                    <div class="lang-option" data-lang="ru">
+                        <span class="flag">🇷🇺</span>
+                        <span class="lang-name">Русский</span>
+                    </div>
+                    <div class="lang-option" data-lang="uz">
+                        <span class="flag">🇺🇿</span>
+                        <span class="lang-name">O'zbek</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero 区域 -->
+    <section class="hero">
+        <h1 class="reveal" data-i18n="hero_title">工业电气传动控制专家</h1>
+        <p class="reveal" data-i18n="hero_subtitle">专注于软起动器与变频器研发制造，为客户提供可靠、高效的电气传动解决方案</p>
+    </section>
+
+    <!-- 产品展示区域 -->
+    <section class="products-section" id="products">
+        <h2 class="section-title reveal" data-i18n="section_title">核心产品</h2>
+        <div class="products-grid">
+            <!-- 产品卡片 1: XTR-E系列 -->
+            <article class="product-card reveal">
+                <a href="product-xtr-e.html" class="card-link">
+                    <div class="card-image">
+                        <img src="images/xtr-e.jpg" alt="XTR-E系列低压软起动器">
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title" data-i18n="product1_title">XTR-E系列低压软起动器</h3>
+                        <p class="card-desc" data-i18n="product1_desc">液晶智能型软起动器，配备中文LCD显示屏，操作直观便捷，参数设置一目了然。</p>
+                        <ul class="card-features">
+                            <li data-i18n="product1_feature1">RS485通讯接口，支持Modbus协议</li>
+                            <li data-i18n="product1_feature2">多种起动方式：限流、斜坡、突跳等</li>
+                            <li data-i18n="product1_feature3">完善保护功能：过流、过载、缺相等</li>
+                        </ul>
+                        <span class="card-more" data-i18n="card_more">查看详情 →</span>
+                    </div>
+                </a>
+            </article>
+
+            <!-- 产品卡片 2: XTR-A系列 -->
+            <article class="product-card reveal">
+                <a href="product-xtr-a.html" class="card-link">
+                    <div class="card-image">
+                        <img src="images/xtr-a.jpg" alt="XTR-A系列低压软起动器">
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title" data-i18n="product2_title">XTR-A系列低压软起动器</h3>
+                        <p class="card-desc" data-i18n="product2_desc">内置旁路接触器设计，结构紧凑，起动完成后自动旁路，降低热损耗。</p>
+                        <ul class="card-features">
+                            <li data-i18n="product2_feature1">内置旁路接触器，无需外接</li>
+                            <li data-i18n="product2_feature2">有效降低运行热损耗</li>
+                            <li data-i18n="product2_feature3">延长设备使用寿命</li>
+                        </ul>
+                        <span class="card-more" data-i18n="card_more">查看详情 →</span>
+                    </div>
+                </a>
+            </article>
+
+            <!-- 产品卡片 3: XTR-G系列 -->
+            <article class="product-card reveal">
+                <a href="product-xtr-g.html" class="card-link">
+                    <div class="card-image">
+                        <img src="images/xtr-g.jpg" alt="XTR-G低压软起动控制柜">
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title" data-i18n="product3_title">XTR-G低压软起动控制柜</h3>
+                        <p class="card-desc" data-i18n="product3_desc">柜式软起动控制柜，支持一拖一或一拖二配置，出厂调试完成，现场即装即用。</p>
+                        <ul class="card-features">
+                            <li data-i18n="product3_feature1">一拖一/一拖二灵活配置</li>
+                            <li data-i18n="product3_feature2">成套电气方案，现场即用</li>
+                            <li data-i18n="product3_feature3">可选配触摸屏人机界面</li>
+                        </ul>
+                        <span class="card-more" data-i18n="card_more">查看详情 →</span>
+                    </div>
+                </a>
+            </article>
+
+            <!-- 产品卡片 4: XTRH-G系列 -->
+            <article class="product-card reveal">
+                <a href="product-xtrh-g.html" class="card-link">
+                    <div class="card-image">
+                        <img src="images/xtrh-g.jpg" alt="XTRH-G高压固态软起动柜">
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title" data-i18n="product4_title">XTRH-G高压固态软起动柜</h3>
+                        <p class="card-desc" data-i18n="product4_desc">标准型高压固态软起动柜，采用晶闸管控制技术，实现电机平滑起动，需配合断路器柜使用。</p>
+                        <ul class="card-features">
+                            <li data-i18n="product4_feature1">适用电压等级：3kV、6kV、10kV</li>
+                            <li data-i18n="product4_feature2">晶闸管无触点控制</li>
+                            <li data-i18n="product4_feature3">软起软停，减少机械冲击</li>
+                        </ul>
+                        <span class="card-more" data-i18n="card_more">查看详情 →</span>
+                    </div>
+                </a>
+            </article>
+
+            <!-- 产品卡片 5: XTRH-E系列 -->
+            <!-- 注意：此产品暂无图片，使用占位图 -->
+            <article class="product-card reveal">
+                <a href="product-xtrh-e.html" class="card-link">
+                    <div class="card-image">
+                        <!-- TODO: 请将 XTRH-E 产品图片命名为 xtrh-e.jpg 放入 images 文件夹 -->
+                        <div class="placeholder-image">
+                            <span data-i18n="placeholder_text">XTRH-E 产品图片待添加</span>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title" data-i18n="product5_title">XTRH-E高压固态软起动柜</h3>
+                        <p class="card-desc" data-i18n="product5_desc">一体机设计，内置高压断路器，集成度高，安装调试更便捷，节省柜体布置空间。</p>
+                        <ul class="card-features">
+                            <li data-i18n="product5_feature1">一体化结构，内置断路器</li>
+                            <li data-i18n="product5_feature2">节省安装空间</li>
+                            <li data-i18n="product5_feature3">减少外部接线，降低故障率</li>
+                        </ul>
+                        <span class="card-more" data-i18n="card_more">查看详情 →</span>
+                    </div>
+                </a>
+            </article>
+
+            <!-- 产品卡片 6: XVF500系列 -->
+            <article class="product-card reveal">
+                <a href="product-xvf500.html" class="card-link">
+                    <div class="card-image">
+                        <img src="images/XVF500.jpg" alt="XVF500高性能矢量型变频器">
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title" data-i18n="product6_title">XVF500高性能矢量型变频器</h3>
+                        <p class="card-desc" data-i18n="product6_desc">高性能矢量型变频器，功率范围0.75kW～400kW，适用各类风机水泵及传动场合。</p>
+                        <ul class="card-features">
+                            <li data-i18n="product6_feature1">高性能矢量控制算法</li>
+                            <li data-i18n="product6_feature2">内置PID调节功能</li>
+                            <li data-i18n="product6_feature3">支持多段速运行</li>
+                        </ul>
+                        <span class="card-more" data-i18n="card_more">查看详情 →</span>
+                    </div>
+                </a>
+            </article>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="footer" id="contact">
+        <div class="footer-company reveal" data-i18n="footer_company">西安西恒电气科技有限公司</div>
+        <div class="footer-slogan reveal" data-i18n="footer_slogan">专业电气传动解决方案提供商</div>
+        <div class="footer-contact reveal">
+            <p><span data-i18n="footer_address">地址：陕西省西安市</span> | <span data-i18n="footer_phone">电话：待补充</span> | <span data-i18n="footer_email">邮箱：待补充</span></p>
+        </div>
+    </footer>
+
+    <!-- 回到顶部按钮 -->
+    <button class="back-to-top" id="backToTop" title="回到顶部">
+        ↑
+    </button>
+
+    <script>
+        // ==================== 多语言配置 ====================
+        const translations = {
+            zh: {
+                logo: "西恒电气",
+                nav_products: "产品中心",
+                nav_contact: "联系我们",
+                hero_title: "工业电气传动控制专家",
+                hero_subtitle: "专注于软起动器与变频器研发制造，为客户提供可靠、高效的电气传动解决方案",
+                section_title: "核心产品",
+                product1_title: "XTR-E系列低压软起动器",
+                product1_desc: "液晶智能型软起动器，配备中文LCD显示屏，操作直观便捷，参数设置一目了然。",
+                product1_feature1: "RS485通讯接口，支持Modbus协议",
+                product1_feature2: "多种起动方式：限流、斜坡、突跳等",
+                product1_feature3: "完善保护功能：过流、过载、缺相等",
+                product2_title: "XTR-A系列低压软起动器",
+                product2_desc: "内置旁路接触器设计，结构紧凑，起动完成后自动旁路，降低热损耗。",
+                product2_feature1: "内置旁路接触器，无需外接",
+                product2_feature2: "有效降低运行热损耗",
+                product2_feature3: "延长设备使用寿命",
+                product3_title: "XTR-G低压软起动控制柜",
+                product3_desc: "柜式软起动控制柜，支持一拖一或一拖二配置，出厂调试完成，现场即装即用。",
+                product3_feature1: "一拖一/一拖二灵活配置",
+                product3_feature2: "成套电气方案，现场即用",
+                product3_feature3: "可选配触摸屏人机界面",
+                product4_title: "XTRH-G高压固态软起动柜",
+                product4_desc: "标准型高压固态软起动柜，采用晶闸管控制技术，实现电机平滑起动，需配合断路器柜使用。",
+                product4_feature1: "适用电压等级：3kV、6kV、10kV",
+                product4_feature2: "晶闸管无触点控制",
+                product4_feature3: "软起软停，减少机械冲击",
+                product5_title: "XTRH-E高压固态软起动柜",
+                product5_desc: "一体机设计，内置高压断路器，集成度高，安装调试更便捷，节省柜体布置空间。",
+                product5_feature1: "一体化结构，内置断路器",
+                product5_feature2: "节省安装空间",
+                product5_feature3: "减少外部接线，降低故障率",
+                product6_title: "XVF500高性能矢量型变频器",
+                product6_desc: "高性能矢量型变频器，功率范围0.75kW～400kW，适用各类风机水泵及传动场合。",
+                product6_feature1: "高性能矢量控制算法",
+                product6_feature2: "内置PID调节功能",
+                product6_feature3: "支持多段速运行",
+                placeholder_text: "XTRH-E 产品图片待添加",
+                card_more: "查看详情 →",
+                footer_company: "西安西恒电气科技有限公司",
+                footer_slogan: "专业电气传动解决方案提供商",
+                footer_address: "地址：陕西省西安市",
+                footer_phone: "电话：待补充",
+                footer_email: "邮箱：待补充",
+                back_to_top: "回到顶部"
+            },
+            en: {
+                logo: "XIHENG Electric",
+                nav_products: "Products",
+                nav_contact: "Contact",
+                hero_title: "Industrial Electrical Drive Control Expert",
+                hero_subtitle: "Specialized in R&D and manufacturing of soft starters and variable frequency drives, providing reliable and efficient electrical drive solutions",
+                section_title: "Core Products",
+                product1_title: "XTR-E Series Low Voltage Soft Starter",
+                product1_desc: "LCD intelligent soft starter with Chinese LCD display, intuitive operation, and clear parameter settings.",
+                product1_feature1: "RS485 communication interface, Modbus protocol supported",
+                product1_feature2: "Multiple start modes: current limit, ramp, kick, etc.",
+                product1_feature3: "Comprehensive protection: overcurrent, overload, phase loss, etc.",
+                product2_title: "XTR-A Series Low Voltage Soft Starter",
+                product2_desc: "Built-in bypass contactor design, compact structure, automatic bypass after startup, reduced heat loss.",
+                product2_feature1: "Built-in bypass contactor, no external connection needed",
+                product2_feature2: "Effectively reduces operating heat loss",
+                product2_feature3: "Extends equipment service life",
+                product3_title: "XTR-G Low Voltage Soft Starter Control Cabinet",
+                product3_desc: "Cabinet-type soft starter control cabinet, supports one-to-one or one-to-two configuration, factory debugged, ready for on-site installation.",
+                product3_feature1: "Flexible one-to-one/one-to-two configuration",
+                product3_feature2: "Complete electrical solution, ready to use on-site",
+                product3_feature3: "Optional touchscreen HMI",
+                product4_title: "XTRH-G High Voltage Solid-state Soft Starter Cabinet",
+                product4_desc: "Standard high voltage solid-state soft starter cabinet, using thyristor control technology for smooth motor starting, requires circuit breaker cabinet.",
+                product4_feature1: "Voltage ratings: 3kV, 6kV, 10kV",
+                product4_feature2: "Thyristor contactless control",
+                product4_feature3: "Soft start and stop, reduced mechanical shock",
+                product5_title: "XTRH-E High Voltage Solid-state Soft Starter Cabinet",
+                product5_desc: "Integrated design with built-in high voltage circuit breaker, high integration, easier installation and commissioning, saves cabinet space.",
+                product5_feature1: "Integrated structure with built-in circuit breaker",
+                product5_feature2: "Saves installation space",
+                product5_feature3: "Reduced external wiring, lower failure rate",
+                product6_title: "XVF500 High Performance Vector VFD",
+                product6_desc: "High performance vector variable frequency drive, power range 0.75kW~400kW, suitable for various fans, pumps and drive applications.",
+                product6_feature1: "High performance vector control algorithm",
+                product6_feature2: "Built-in PID regulation function",
+                product6_feature3: "Supports multi-speed operation",
+                placeholder_text: "XTRH-E Image Coming Soon",
+                card_more: "View Details →",
+                footer_company: "Xi'an Xiheng Electric Technology Co., Ltd.",
+                footer_slogan: "Professional Electrical Drive Solution Provider",
+                footer_address: "Address: Xi'an, Shaanxi Province",
+                footer_phone: "Tel: To be updated",
+                footer_email: "Email: To be updated",
+                back_to_top: "Back to Top"
+            },
+            ar: {
+                // 阿拉伯语翻译 - 需要人工校对
+                logo: "شيهنغ للكهرباء",
+                nav_products: "المنتجات",
+                nav_contact: "اتصل بنا",
+                hero_title: "خبير في أنظمة القيادة الكهربائية الصناعية",
+                hero_subtitle: "متخصصون في البحث والتطوير والتصنيع لمفاتيح التشغيل الناعمة ومحركات التردد المتغير، نقدم حلولاً موثوقة وفعالة لأنظمة القيادة الكهربائية",
+                section_title: "المنتجات الأساسية",
+                product1_title: "مفتاح التشغيل الناعم منخفض الجهد سلسلة XTR-E",
+                product1_desc: "مفتاح تشغيل ناعم ذكي بشاشة LCD صينية، تشغيل سهل وبديهي، وإعدادات معلمات واضحة.",
+                product1_feature1: "واجهة اتصال RS485، دعم بروتوكول Modbus",
+                product1_feature2: "طرق بدء تشغيل متعددة: تحديد التيار، المنحدر، القفزة وغيرها",
+                product1_feature3: "وظائف حماية شاملة: التيار الزائد، الحمل الزائد، فقدان الطور وغيرها",
+                product2_title: "مفتاح التشغيل الناعم منخفض الجهد سلسلة XTR-A",
+                product2_desc: "تصميم مع ملامس تجاوز مدمج، هيكل مضغوط، تجاوز تلقائي بعد بدء التشغيل، تقليل فقد الحرارة.",
+                product2_feature1: "ملامس تجاوز مدمجة، لا حاجة لاتصال خارجي",
+                product2_feature2: "يقلل بشكل فعال من فقد الحرارة أثناء التشغيل",
+                product2_feature3: "يطيل عمر المعدات",
+                product3_title: "خزانة التحكم بمفتاح التشغيل الناعم منخفض الجهد XTR-G",
+                product3_desc: "خزانة تحكم بمفتاح تشغيل ناعم، تدعم تكوين واحد لواحد أو واحد لاثنين، تم تصحيحها في المصنع، جاهزة للتثبيت في الموقع.",
+                product3_feature1: "تكوين مرن واحد لواحد/واحد لاثنين",
+                product3_feature2: "حل كهربائي متكامل، جاهز للاستخدام في الموقع",
+                product3_feature3: "شاشة لمس HMI اختيارية",
+                product4_title: "خزانة مفتاح التشغيل الناعم الصلب للجهد العالي XTRH-G",
+                product4_desc: "خزانة مفتاح تشغيل ناعم صلب للجهد العالي قياسية، تستخدم تقنية التحكم بالثايريستور لبدء تشغيل المحرك بسلاسة، تتطلب خزانة قاطع الدائرة.",
+                product4_feature1: "مستويات الجهد: 3kV، 6kV، 10kV",
+                product4_feature2: "تحكم بالثايريستور بدون تلامس",
+                product4_feature3: "بدء وإيقاف ناعم، تقليل الصدمات الميكانيكية",
+                product5_title: "خزانة مفتاح التشغيل الناعم الصلب للجهد العالي XTRH-E",
+                product5_desc: "تصميم متكامل مع قاطع دائرة للجهد العالي مدمج، تكامل عالي، تركيب وتشغيل أسهل، يوفر مساحة الخزانة.",
+                product5_feature1: "هيكل متكامل مع قاطع دائرة مدمج",
+                product5_feature2: "يوفر مساحة التركيب",
+                product5_feature3: "تقليل الأسلاك الخارجية، تقليل معدل الأعطال",
+                product6_title: "محرك التردد المتجهي عالي الأداء XVF500",
+                product6_desc: "محرك تردد متجهي عالي الأداء، نطاق القدرة 0.75kW~400kW، مناسب لمختلف المراوح والمضخات وتطبيقات القيادة.",
+                product6_feature1: "خوارزمية التحكم المتجهي عالية الأداء",
+                product6_feature2: "وظيفة تنظيم PID مدمجة",
+                product6_feature3: "يدعم التشغيل متعدد السرعات",
+                placeholder_text: "صورة XTRH-E قريباً",
+                card_more: "عرض التفاصيل ←",
+                footer_company: "شركة شيان شيهنغ للكهرباء والتكنولوجيا المحدودة",
+                footer_slogan: "مزود حلول أنظمة القيادة الكهربائية المحترف",
+                footer_address: "العنوان: شيان، مقاطعة شنشي",
+                footer_phone: "الهاتف: سيتم تحديثه",
+                footer_email: "البريد الإلكتروني: سيتم تحديثه",
+                back_to_top: "العودة للأعلى"
+            },
+            ru: {
+                // Русский перевод - требуется проверка
+                logo: "Сихэн Электрик",
+                nav_products: "Продукция",
+                nav_contact: "Контакты",
+                hero_title: "Эксперт в области промышленных электроприводов",
+                hero_subtitle: "Специализируемся на разработке и производстве устройств плавного пуска и частотных преобразователей, предоставляем надежные и эффективные решения для электроприводов",
+                section_title: "Основная продукция",
+                product1_title: "Устройство плавного пуска низкого напряжения серии XTR-E",
+                product1_desc: "Интеллектуальное устройство плавного пуска с ЖК-дисплеем на китайском языке, интуитивно понятное управление, наглядная настройка параметров.",
+                product1_feature1: "Интерфейс RS485, поддержка протокола Modbus",
+                product1_feature2: "Режимы пуска: ограничение тока, рампа, импульс и др.",
+                product1_feature3: "Комплексная защита: от перегрузки по току, перегрузки, обрыва фазы и др.",
+                product2_title: "Устройство плавного пуска низкого напряжения серии XTR-A",
+                product2_desc: "Со встроенным байпасным контактором, компактная конструкция, автоматический байпас после пуска, снижение тепловых потерь.",
+                product2_feature1: "Встроенный байпасный контактор, внешнее подключение не требуется",
+                product2_feature2: "Эффективное снижение тепловых потерь при работе",
+                product2_feature3: "Продление срока службы оборудования",
+                product3_title: "Шкаф управления плавным пуском низкого напряжения XTR-G",
+                product3_desc: "Шкафной вариант устройства плавного пуска, поддержка конфигурации один к одному или один к двум, настроен на заводе, готов к монтажу на объекте.",
+                product3_feature1: "Гибкая конфигурация один к одному/один к двум",
+                product3_feature2: "Комплектное электрическое решение, готово к использованию",
+                product3_feature3: "Опциональный сенсорный экран HMI",
+                product4_title: "Шкаф тиристорного плавного пуска высокого напряжения XTRH-G",
+                product4_desc: "Стандартный шкаф тиристорного плавного пуска высокого напряжения, технология тиристорного управления для плавного пуска двигателя, требуется шкаф автоматического выключателя.",
+                product4_feature1: "Классы напряжения: 3кВ, 6кВ, 10кВ",
+                product4_feature2: "Бесконтактное тиристорное управление",
+                product4_feature3: "Плавный пуск и останов, снижение механических ударов",
+                product5_title: "Шкаф тиристорного плавного пуска высокого напряжения XTRH-E",
+                product5_desc: "Интегрированная конструкция со встроенным высоковольтным автоматическим выключателем, высокая интеграция, упрощенный монтаж и ввод в эксплуатацию, экономия места в шкафу.",
+                product5_feature1: "Интегрированная конструкция со встроенным выключателем",
+                product5_feature2: "Экономия монтажного пространства",
+                product5_feature3: "Сокращение внешних соединений, снижение отказов",
+                product6_title: "Высокопроизводительный векторный ПЧ XVF500",
+                product6_desc: "Высокопроизводительный векторный частотный преобразователь, диапазон мощности 0.75кВт~400кВт, подходит для различных вентиляторов, насосов и приводов.",
+                product6_feature1: "Высокопроизводительный алгоритм векторного управления",
+                product6_feature2: "Встроенная функция ПИД-регулирования",
+                product6_feature3: "Поддержка многоскоростного режима работы",
+                placeholder_text: "Изображение XTRH-E скоро будет",
+                card_more: "Подробнее →",
+                footer_company: "Сианьская компания электротехнологий «Сихэн»",
+                footer_slogan: "Профессиональный поставщик решений для электроприводов",
+                footer_address: "Адрес: г. Сиань, провинция Шэньси",
+                footer_phone: "Тел.: будет добавлен",
+                footer_email: "Email: будет добавлен",
+                back_to_top: "Наверх"
+            },
+            uz: {
+                // O'zbek tarjimasi - tekshirish talab qilinadi
+                logo: "Xiheng Elektr",
+                nav_products: "Mahsulotlar",
+                nav_contact: "Aloqa",
+                hero_title: "Sanoat elektr yuritma nazorati mutaxassisi",
+                hero_subtitle: " yumshoq ishga tushirgichlar va chastotali o'zgartirgichlarni ishlab chiqarish va tadqiq qilishga ixtisoslashgan, ishonchli va samarali elektr yuritma yechimlarini taqdim etadi",
+                section_title: "Asosiy mahsulotlar",
+                product1_title: "XTR-E seriyali past kuchlanishli yumshoq ishga tushirgich",
+                product1_desc: "Xitoycha LCD ekranga ega aqlli yumshoq ishga tushirgich, intuitiv boshqaruv, aniq parametr sozlamalari.",
+                product1_feature1: "RS485 aloqa interfeysi, Modbus protokoli qo'llab-quvvatlanadi",
+                product1_feature2: "Ko'p boshlash rejimlari: oqim cheklash, rampa, tebranish va boshqalar",
+                product1_feature3: "Keng qamrovli himoya: oqim ortiqcha yuklanish, haddan tashqari yuklanish, fazani yo'qotish va boshqalar",
+                product2_title: "XTR-A seriyali past kuchlanishli yumshoq ishga tushirgich",
+                product2_desc: "O'rnatilgan bypass kontaktori dizayni, ixcham tuzilma, ishga tushirishdan keyin avtomatik bypass, issiqlik yo'qotishlarini kamaytirish.",
+                product2_feature1: "O'rnatilgan bypass kontaktori, tashqi ulanish talab qilinmaydi",
+                product2_feature2: "Ish paytida issiqlik yo'qotishlarini samarali kamaytiradi",
+                product2_feature3: "Uskunalarning xizmat muddatini uzaytiradi",
+                product3_title: "XTR-G past kuchlanishli yumshoq ishga tushirish boshqaruv shkafi",
+                product3_desc: "Shkaf turidagi yumshoq ishga tushirish boshqaruvi shkafi, birma-bir yoki birma-ikkita konfiguratsiyani qo'llab-quvvatlaydi, zavodda sozlangan, joyga o'rnatishga tayyor.",
+                product3_feature1: "Birma-bir/birma-ikkita moslashuvchan konfiguratsiya",
+                product3_feature2: "To'liq elektr yechimi, joyida foydalanishga tayyor",
+                product3_feature3: "Ixtiyoriy sensorli ekran HMI",
+                product4_title: "XTRH-G yuqori kuchlanishli qattiq holatdagi yumshoq ishga tushirish shkafi",
+                product4_desc: "Standart yuqori kuchlanishli qattiq holatdagi yumshoq ishga tushirish shkafi, tiristor boshqaruv texnologiyasidan foydalanib dvigatelni yumshoq ishga tushirish, avtomatik buzgich shkafi talab qilinadi.",
+                product4_feature1: "Kuchlanish darajalari: 3kV, 6kV, 10kV",
+                product4_feature2: "Tiristorsiz kontakt boshqaruvi",
+                product4_feature3: "Yumshoq ishga tushirish va to'xtatish, mexanik zarbalarni kamaytirish",
+                product5_title: "XTRH-E yuqori kuchlanishli qattiq holatdagi yumshoq ishga tushirish shkafi",
+                product5_desc: "O'rnatilgan yuqori kuchlanishli avtomatik buzgich bilan integratsiyalashgan dizayn, yuqori integratsiya, o'rnatish va ishga tushirish osonroq, shkaf joyini tejash.",
+                product5_feature1: "O'rnatilgan buzgichli integratsiyalashgan tuzilma",
+                product5_feature2: "O'rnatish joyini tejash",
+                product5_feature3: "Tashqi ulanishlarni kamaytirish, nosozlik darajasini pasaytirish",
+                product6_title: "XVF500 yuqori unumli vektor chastotali o'zgartirgich",
+                product6_desc: "Yuqori unumli vektor chastotali o'zgartirgich, quvvat diapazoni 0.75kW~400kW, turli ventilyatorlar, nasoslar va yuritma qo'llanmalari uchun mos.",
+                product6_feature1: "Yuqori unumli vektor boshqaruvi algoritmi",
+                product6_feature2: "O'rnatilgan PID tartibga solish funktsiyasi",
+                product6_feature3: "Ko'p tezlikda ishlashni qo'llab-quvvatlaydi",
+                placeholder_text: "XTRH-E rasmi tez orada",
+                card_more: "Batafsil →",
+                footer_company: "Xi'an Xiheng Elektr Texnologiyalari Kompaniyasi",
+                footer_slogan: "Professional elektr yuritma yechimlari provayderi",
+                footer_address: "Manzil: Xi'an, Shaanxi viloyati",
+                footer_phone: "Tel: qo'shiladi",
+                footer_email: "Email: qo'shiladi",
+                back_to_top: "Yuqoriga"
+            }
+        };
+
+        const langConfig = {
+            zh: { flag: '🇨🇳', name: '中文', dir: 'ltr' },
+            en: { flag: '🇬🇧', name: 'English', dir: 'ltr' },
+            ar: { flag: '🇸🇦', name: 'العربية', dir: 'rtl' },
+            ru: { flag: '🇷🇺', name: 'Русский', dir: 'ltr' },
+            uz: { flag: '🇺🇿', name: "O'zbek", dir: 'ltr' }
+        };
+
+        // ==================== 语言切换功能 ====================
+        const langSelector = document.getElementById('langSelector');
+        const langBtn = document.getElementById('langBtn');
+        const langDropdown = document.getElementById('langDropdown');
+        const currentFlag = document.getElementById('currentFlag');
+        const currentLangName = document.getElementById('currentLangName');
+
+        let currentLang = localStorage.getItem('preferredLang') || 'zh';
+
+        // 初始化语言
+        function setLanguage(lang) {
+            currentLang = lang;
+            localStorage.setItem('preferredLang', lang);
+
+            // 设置文字方向
+            document.documentElement.dir = langConfig[lang].dir;
+            document.documentElement.lang = lang;
+
+            // 更新语言按钮显示
+            currentFlag.textContent = langConfig[lang].flag;
+            currentLangName.textContent = langConfig[lang].name;
+
+            // 更新所有翻译文本
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[lang] && translations[lang][key]) {
+                    el.textContent = translations[lang][key];
+                }
+            });
+
+            // 更新活动状态
+            document.querySelectorAll('.lang-option').forEach(option => {
+                option.classList.toggle('active', option.dataset.lang === lang);
+            });
+
+            // 更新页面标题
+            document.title = translations[lang].footer_company + ' - ' + translations[lang].nav_products;
+        }
+
+        // 切换下拉菜单
+        langBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            langSelector.classList.toggle('open');
+        });
+
+        // 点击语言选项
+        document.querySelectorAll('.lang-option').forEach(option => {
+            option.addEventListener('click', () => {
+                setLanguage(option.dataset.lang);
+                langSelector.classList.remove('open');
+            });
+        });
+
+        // 点击外部关闭下拉菜单
+        document.addEventListener('click', () => {
+            langSelector.classList.remove('open');
+        });
+
+        // 初始化语言
+        setLanguage(currentLang);
+
+        // ==================== 滚动渐现动画 ====================
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        // 观察所有需要动画的元素
+        document.querySelectorAll('.reveal').forEach(el => {
+            revealObserver.observe(el);
+        });
+
+        // ==================== 导航栏滚动效果 ====================
+        const navbar = document.querySelector('.navbar');
+        let lastScrollY = 0;
+
+        function handleNavbarScroll() {
+            const scrollY = window.scrollY;
+            if (scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+            lastScrollY = scrollY;
+        }
+
+        window.addEventListener('scroll', handleNavbarScroll, { passive: true });
+
+        // ==================== 回到顶部按钮 ====================
+        const backToTop = document.getElementById('backToTop');
+
+        function handleBackToTopVisibility() {
+            if (window.scrollY > window.innerHeight * 0.5) {
+                backToTop.classList.add('visible');
+            } else {
+                backToTop.classList.remove('visible');
+            }
+        }
+
+        window.addEventListener('scroll', handleBackToTopVisibility, { passive: true });
+
+        backToTop.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // 初始化
+        handleNavbarScroll();
+        handleBackToTopVisibility();
+    </script>
+</body>
+</html>
