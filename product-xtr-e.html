@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>XTR-E系列低压软起动器 - 西安西恒电气科技有限公司</title>
+    <!-- FontAwesome 图标库 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <style>
         /* ==================== 基础样式重置 ==================== */
         * {
@@ -726,6 +728,322 @@
                 bottom: 20px;
                 right: 15px;
             }
+
+            .share-section {
+                padding: 0.75rem 0;
+            }
+
+            .share-buttons {
+                gap: 0.5rem;
+            }
+
+            .share-btn {
+                width: 36px;
+                height: 36px;
+                font-size: 0.9rem;
+            }
+
+            .modal-content {
+                margin: 10px;
+                max-height: 90vh;
+                overflow-y: auto;
+            }
+        }
+
+        /* ==================== 分享按钮区域 ==================== */
+        .share-section {
+            padding: 1rem 0;
+            margin-bottom: 1rem;
+            border-top: 1px solid #e5e7eb;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .share-title {
+            font-size: 0.9rem;
+            color: var(--text-gray);
+            margin-bottom: 0.75rem;
+            text-align: center;
+        }
+
+        .share-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .share-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.1rem;
+            color: #fff;
+        }
+
+        .share-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .share-btn.facebook { background: #1877f2; }
+        .share-btn.twitter { background: #000000; }
+        .share-btn.linkedin { background: #0a66c2; }
+        .share-btn.whatsapp { background: #25d366; }
+        .share-btn.pinterest { background: #e60023; }
+        .share-btn.email { background: #6b7280; }
+
+        [dir="rtl"] .share-buttons {
+            flex-direction: row-reverse;
+        }
+
+        /* ==================== 询价按钮 ==================== */
+        .inquiry-section {
+            text-align: center;
+            padding: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .btn-inquiry {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1rem 2rem;
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+            color: var(--white);
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3);
+        }
+
+        .btn-inquiry:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(37, 99, 235, 0.4);
+        }
+
+        /* ==================== 模态框 ==================== */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            padding: 1rem;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 20px;
+            width: 100%;
+            max-width: 480px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
+            overflow: hidden;
+        }
+
+        .modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1.25rem 1.5rem;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .modal-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .modal-close {
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--bg-light);
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2rem;
+            color: var(--text-gray);
+            transition: all 0.2s ease;
+        }
+
+        .modal-close:hover {
+            background: #fee2e2;
+            color: #ef4444;
+        }
+
+        .modal-body {
+            padding: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .form-label .required {
+            color: #ef4444;
+            margin-left: 2px;
+        }
+
+        [dir="rtl"] .form-label .required {
+            margin-left: 0;
+            margin-right: 2px;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1px solid #e5e7eb;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            color: var(--text-dark);
+            background: var(--white);
+            transition: all 0.2s ease;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .form-input.error {
+            border-color: #ef4444;
+            box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
+        }
+
+        .form-textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .form-error-text {
+            font-size: 0.8rem;
+            color: #ef4444;
+            margin-top: 0.35rem;
+            display: none;
+        }
+
+        .form-error-text.visible {
+            display: block;
+        }
+
+        .form-success {
+            display: none;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .form-success.visible {
+            display: block;
+        }
+
+        .form-success-icon {
+            width: 64px;
+            height: 64px;
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-size: 2rem;
+            color: #fff;
+        }
+
+        .form-success-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .form-success-text {
+            color: var(--text-gray);
+            font-size: 0.95rem;
+        }
+
+        .modal-footer {
+            padding: 1rem 1.5rem;
+            border-top: 1px solid #e5e7eb;
+            display: flex;
+            gap: 0.75rem;
+            justify-content: flex-end;
+        }
+
+        .btn-modal {
+            padding: 0.75rem 1.5rem;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: none;
+        }
+
+        .btn-modal-cancel {
+            background: var(--bg-light);
+            color: var(--text-gray);
+        }
+
+        .btn-modal-cancel:hover {
+            background: #e5e7eb;
+        }
+
+        .btn-modal-submit {
+            background: var(--primary-color);
+            color: var(--white);
+            min-width: 100px;
+        }
+
+        .btn-modal-submit:hover {
+            background: var(--primary-dark);
+        }
+
+        .btn-modal-submit:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+
+        [dir="rtl"] .modal-footer {
+            flex-direction: row-reverse;
+        }
+
+        [dir="rtl"] .form-input,
+        [dir="rtl"] .form-textarea {
+            text-align: right;
         }
     </style>
 </head>
@@ -798,6 +1116,32 @@
                 <h1 class="product-title" data-i18n="product_title">XTR-E系列低压软起动器</h1>
                 <p class="product-subtitle" data-i18n="product_subtitle">液晶智能型低压软起动器</p>
                 <p class="product-desc" data-i18n="product_desc_full">XTR-E系列低压软起动器是西恒电气自主研发的新一代智能型电机起动设备。采用先进的微处理器控制技术，配备中文LCD液晶显示屏，人机界面友好，参数设置直观便捷。该系列产品广泛应用于风机、水泵、输送带、压缩机等设备的软起动控制，有效降低电机起动电流，减少对电网的冲击，延长设备使用寿命。</p>
+
+                <!-- 分享按钮区域 -->
+                <div class="share-section">
+                    <div class="share-title" data-i18n="share_title">分享到</div>
+                    <div class="share-buttons">
+                        <button class="share-btn facebook" onclick="shareOnFacebook()" title="Facebook" aria-label="Share on Facebook">
+                            <i class="fab fa-facebook-f"></i>
+                        </button>
+                        <button class="share-btn twitter" onclick="shareOnTwitter()" title="X (Twitter)" aria-label="Share on X">
+                            <i class="fab fa-x-twitter"></i>
+                        </button>
+                        <button class="share-btn linkedin" onclick="shareOnLinkedIn()" title="LinkedIn" aria-label="Share on LinkedIn">
+                            <i class="fab fa-linkedin-in"></i>
+                        </button>
+                        <button class="share-btn whatsapp" onclick="shareOnWhatsApp()" title="WhatsApp" aria-label="Share on WhatsApp">
+                            <i class="fab fa-whatsapp"></i>
+                        </button>
+                        <button class="share-btn pinterest" onclick="shareOnPinterest()" title="Pinterest" aria-label="Share on Pinterest">
+                            <i class="fab fa-pinterest-p"></i>
+                        </button>
+                        <button class="share-btn email" onclick="shareViaEmail()" title="Email" aria-label="Share via Email">
+                            <i class="fas fa-envelope"></i>
+                        </button>
+                    </div>
+                </div>
+
                 <div class="action-buttons">
                     <a href="docs/西恒电气电气拖动综合样本V22-2.pdf" class="btn btn-primary" download>
                         <span>📥</span>
@@ -955,6 +1299,14 @@
                     </tbody>
                 </table>
             </div>
+
+            <!-- 询价按钮 -->
+            <div class="inquiry-section">
+                <button class="btn-inquiry" onclick="openInquiryModal()">
+                    <i class="fas fa-paper-plane"></i>
+                    <span data-i18n="btn_inquiry_product">询价此产品</span>
+                </button>
+            </div>
         </div>
 
         <!-- 应用领域 -->
@@ -1015,6 +1367,56 @@
 
     <!-- 回到顶部按钮 -->
     <button class="back-to-top" id="backToTop" title="回到顶部">↑</button>
+
+    <!-- 询价模态框 -->
+    <div class="modal-overlay" id="inquiryModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" data-i18n="form_title">发送询价</h3>
+                <button class="modal-close" onclick="closeInquiryModal()" aria-label="Close">&times;</button>
+            </div>
+            <form id="inquiryForm" class="modal-body">
+                <div class="form-group">
+                    <label class="form-label">
+                        <span data-i18n="form_name">姓名</span><span class="required">*</span>
+                    </label>
+                    <input type="text" class="form-input" id="formName" name="name" required>
+                    <div class="form-error-text" id="nameError" data-i18n="form_required">此项为必填项</div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">
+                        <span data-i18n="form_email">邮箱地址</span><span class="required">*</span>
+                    </label>
+                    <input type="email" class="form-input" id="formEmail" name="email" required>
+                    <div class="form-error-text" id="emailError" data-i18n="form_invalid_email">请输入有效的邮箱地址</div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">
+                        <span data-i18n="form_product">产品名称</span>
+                    </label>
+                    <input type="text" class="form-input" id="formProduct" name="product" readonly>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">
+                        <span data-i18n="form_message">留言内容</span><span class="required">*</span>
+                    </label>
+                    <textarea class="form-input form-textarea" id="formMessage" name="message" required></textarea>
+                    <div class="form-error-text" id="messageError" data-i18n="form_required">此项为必填项</div>
+                </div>
+            </form>
+            <div class="form-success" id="formSuccess">
+                <div class="form-success-icon">
+                    <i class="fas fa-check"></i>
+                </div>
+                <div class="form-success-title" data-i18n="form_success_title">发送成功！</div>
+                <div class="form-success-text" data-i18n="form_success">我们会尽快与您联系。</div>
+            </div>
+            <div class="modal-footer" id="modalFooter">
+                <button type="button" class="btn-modal btn-modal-cancel" onclick="closeInquiryModal()" data-i18n="form_close">关闭</button>
+                <button type="button" class="btn-modal btn-modal-submit" id="submitBtn" onclick="submitInquiryForm()" data-i18n="form_submit">提交</button>
+            </div>
+        </div>
+    </div>
 
     <script>
         // ==================== 多语言配置 ====================
@@ -1080,7 +1482,21 @@
                 contact_person: "联系人：同红涛",
                 contact_phone: "电话：139 1179 7139",
                 contact_wechat: "微信：thtlvp",
-                footer_address: "地址：陕西省西安市"
+                footer_address: "地址：陕西省西安市",
+                share_title: "分享到",
+                btn_inquiry_product: "询价此产品",
+                form_title: "发送询价",
+                form_name: "姓名",
+                form_email: "邮箱地址",
+                form_product: "产品名称",
+                form_message: "留言内容",
+                form_submit: "提交",
+                form_sending: "发送中...",
+                form_success_title: "发送成功！",
+                form_success: "我们会尽快与您联系。",
+                form_close: "关闭",
+                form_required: "此项为必填项",
+                form_invalid_email: "请输入有效的邮箱地址"
             },
             en: {
                 logo: "XIHENG Electric",
@@ -1143,7 +1559,21 @@
                 contact_person: "Contact: Frank Tong",
                 contact_phone: "Tel: 139 1179 7139",
                 contact_wechat: "WeChat: thtlvp",
-                footer_address: "Address: Xi'an, Shaanxi Province"
+                footer_address: "Address: Xi'an, Shaanxi Province",
+                share_title: "Share to",
+                btn_inquiry_product: "Inquiry This Product",
+                form_title: "Send Inquiry",
+                form_name: "Name",
+                form_email: "Email Address",
+                form_product: "Product Name",
+                form_message: "Message",
+                form_submit: "Submit",
+                form_sending: "Sending...",
+                form_success_title: "Success!",
+                form_success: "We will contact you soon.",
+                form_close: "Close",
+                form_required: "This field is required",
+                form_invalid_email: "Please enter a valid email address"
             },
             ar: {
                 logo: "شيهنغ للكهرباء",
@@ -1206,7 +1636,21 @@
                 contact_person: "جهة الاتصال: فرانك تونغ",
                 contact_phone: "الهاتف: 139 1179 7139",
                 contact_wechat: "وي شات: thtlvp",
-                footer_address: "العنوان: شيان، مقاطعة شنشي"
+                footer_address: "العنوان: شيان، مقاطعة شنشي",
+                share_title: "مشاركة على",
+                btn_inquiry_product: "استفسار عن هذا المنتج",
+                form_title: "إرسال استفسار",
+                form_name: "الاسم",
+                form_email: "البريد الإلكتروني",
+                form_product: "اسم المنتج",
+                form_message: "الرسالة",
+                form_submit: "إرسال",
+                form_sending: "جاري الإرسال...",
+                form_success_title: "تم الإرسال بنجاح!",
+                form_success: "سنتواصل معك قريباً.",
+                form_close: "إغلاق",
+                form_required: "هذا الحقل مطلوب",
+                form_invalid_email: "الرجاء إدخال بريد إلكتروني صحيح"
             },
             ru: {
                 logo: "Сихэн Электрик",
@@ -1269,7 +1713,21 @@
                 contact_person: "Контакт: Франк Тонг",
                 contact_phone: "Тел: 139 1179 7139",
                 contact_wechat: "WeChat: thtlvp",
-                footer_address: "Адрес: г. Сиань, провинция Шэньси"
+                footer_address: "Адрес: г. Сиань, провинция Шэньси",
+                share_title: "Поделиться",
+                btn_inquiry_product: "Запросить этот продукт",
+                form_title: "Отправить запрос",
+                form_name: "Имя",
+                form_email: "Email",
+                form_product: "Название продукта",
+                form_message: "Сообщение",
+                form_submit: "Отправить",
+                form_sending: "Отправка...",
+                form_success_title: "Успешно отправлено!",
+                form_success: "Мы свяжемся с вами в ближайшее время.",
+                form_close: "Закрыть",
+                form_required: "Это поле обязательно",
+                form_invalid_email: "Введите корректный email"
             },
             uz: {
                 logo: "Xiheng Elektr",
@@ -1332,7 +1790,21 @@
                 contact_person: "Aloqa: Frank Tong",
                 contact_phone: "Tel: 139 1179 7139",
                 contact_wechat: "WeChat: thtlvp",
-                footer_address: "Manzil: Xi'an, Shaanxi viloyati"
+                footer_address: "Manzil: Xi'an, Shaanxi viloyati",
+                share_title: "Ulashish",
+                btn_inquiry_product: "Bu mahsulotni so'rash",
+                form_title: "So'rov yuborish",
+                form_name: "Ism",
+                form_email: "Email manzili",
+                form_product: "Mahsulot nomi",
+                form_message: "Xabar",
+                form_submit: "Yuborish",
+                form_sending: "Yuborilmoqda...",
+                form_success_title: "Muvaffaqiyatli yuborildi!",
+                form_success: "Tez orada siz bilan bog'lanamiz.",
+                form_close: "Yopish",
+                form_required: "Bu maydon to'ldirilishi shart",
+                form_invalid_email: "To'g'ri email manzilini kiriting"
             }
         };
 
@@ -1449,6 +1921,188 @@
 
         handleNavbarScroll();
         handleBackToTopVisibility();
+
+        // ==================== Formspree配置 ====================
+        // 请将 YOUR_FORM_ID 替换为您在 Formspree 创建表单后获得的ID
+        const FORMSPREE_ENDPOINT = 'https://formspree.io/f/mojpkrpy';
+
+        // ==================== 分享功能 ====================
+        function getShareText() {
+            const productName = document.querySelector('.product-title').textContent;
+            const productDesc = document.querySelector('.product-subtitle').textContent;
+            return `${productName} - ${productDesc}`;
+        }
+
+        function getShareSubject() {
+            const productName = document.querySelector('.product-title').textContent;
+            const prefix = translations[currentLang]?.share_subject_prefix || '推荐产品：';
+            return prefix + productName;
+        }
+
+        function shareOnFacebook() {
+            const url = encodeURIComponent(window.location.href);
+            window.open(`https://www.facebook.com/share.php?u=${url}`, '_blank', 'width=600,height=400');
+        }
+
+        function shareOnTwitter() {
+            const url = encodeURIComponent(window.location.href);
+            const text = encodeURIComponent(getShareText());
+            window.open(`https://twitter.com/intent/tweet?url=${url}&text=${text}`, '_blank', 'width=600,height=400');
+        }
+
+        function shareOnLinkedIn() {
+            const url = encodeURIComponent(window.location.href);
+            window.open(`https://www.linkedin.com/sharing/share-offsite/?url=${url}`, '_blank', 'width=600,height=400');
+        }
+
+        function shareOnWhatsApp() {
+            const url = encodeURIComponent(window.location.href);
+            const text = encodeURIComponent(getShareText());
+            window.open(`https://api.whatsapp.com/send?text=${text}%20${url}`, '_blank');
+        }
+
+        function shareOnPinterest() {
+            const url = encodeURIComponent(window.location.href);
+            const text = encodeURIComponent(getShareText());
+            window.open(`https://pinterest.com/pin/create/button/?url=${url}&description=${text}`, '_blank', 'width=600,height=400');
+        }
+
+        function shareViaEmail() {
+            const url = window.location.href;
+            const subject = encodeURIComponent(getShareSubject());
+            const body = encodeURIComponent(getShareText() + '\n\n' + url);
+            window.location.href = `mailto:?subject=${subject}&body=${body}`;
+        }
+
+        // ==================== 询价模态框功能 ====================
+        const inquiryModal = document.getElementById('inquiryModal');
+        const inquiryForm = document.getElementById('inquiryForm');
+        const formSuccess = document.getElementById('formSuccess');
+        const modalFooter = document.getElementById('modalFooter');
+        const submitBtn = document.getElementById('submitBtn');
+        const formProduct = document.getElementById('formProduct');
+
+        function openInquiryModal() {
+            // 自动填充产品名称
+            const productName = document.querySelector('.product-title').textContent;
+            formProduct.value = productName;
+
+            // 重置表单状态
+            inquiryForm.reset();
+            formProduct.value = productName;
+            inquiryForm.style.display = 'block';
+            formSuccess.classList.remove('visible');
+            modalFooter.style.display = 'flex';
+            submitBtn.disabled = false;
+            submitBtn.textContent = translations[currentLang]?.form_submit || '提交';
+
+            // 清除错误状态
+            document.querySelectorAll('.form-input').forEach(input => input.classList.remove('error'));
+            document.querySelectorAll('.form-error-text').forEach(error => error.classList.remove('visible'));
+
+            // 显示模态框
+            inquiryModal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeInquiryModal() {
+            inquiryModal.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        // 点击遮罩关闭模态框
+        inquiryModal.addEventListener('click', (e) => {
+            if (e.target === inquiryModal) {
+                closeInquiryModal();
+            }
+        });
+
+        // ESC键关闭模态框
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && inquiryModal.classList.contains('active')) {
+                closeInquiryModal();
+            }
+        });
+
+        function validateEmail(email) {
+            const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return re.test(email);
+        }
+
+        async function submitInquiryForm() {
+            const name = document.getElementById('formName').value.trim();
+            const email = document.getElementById('formEmail').value.trim();
+            const product = document.getElementById('formProduct').value.trim();
+            const message = document.getElementById('formMessage').value.trim();
+
+            let isValid = true;
+
+            // 验证姓名
+            if (!name) {
+                document.getElementById('formName').classList.add('error');
+                document.getElementById('nameError').classList.add('visible');
+                isValid = false;
+            } else {
+                document.getElementById('formName').classList.remove('error');
+                document.getElementById('nameError').classList.remove('visible');
+            }
+
+            // 验证邮箱
+            if (!email || !validateEmail(email)) {
+                document.getElementById('formEmail').classList.add('error');
+                document.getElementById('emailError').classList.add('visible');
+                isValid = false;
+            } else {
+                document.getElementById('formEmail').classList.remove('error');
+                document.getElementById('emailError').classList.remove('visible');
+            }
+
+            // 验证留言
+            if (!message) {
+                document.getElementById('formMessage').classList.add('error');
+                document.getElementById('messageError').classList.add('visible');
+                isValid = false;
+            } else {
+                document.getElementById('formMessage').classList.remove('error');
+                document.getElementById('messageError').classList.remove('visible');
+            }
+
+            if (!isValid) return;
+
+            // 提交表单
+            submitBtn.disabled = true;
+            submitBtn.textContent = translations[currentLang]?.form_sending || '发送中...';
+
+            try {
+                const response = await fetch(FORMSPREE_ENDPOINT, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        name: name,
+                        email: email,
+                        product: product,
+                        message: message
+                    })
+                });
+
+                if (response.ok) {
+                    // 显示成功消息
+                    inquiryForm.style.display = 'none';
+                    modalFooter.style.display = 'none';
+                    formSuccess.classList.add('visible');
+                } else {
+                    throw new Error('Form submission failed');
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert(translations[currentLang]?.form_error || '发送失败，请稍后重试。');
+                submitBtn.disabled = false;
+                submitBtn.textContent = translations[currentLang]?.form_submit || '提交';
+            }
+        }
     </script>
 </body>
 </html>

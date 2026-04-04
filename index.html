@@ -605,7 +605,253 @@
                 margin-left: 0.5rem;
             }
         }
+
+        /* ==================== 询价按钮 ==================== */
+        .inquiry-section {
+            text-align: center;
+            padding: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .btn-inquiry {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1rem 2rem;
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+            color: var(--white);
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3);
+        }
+
+        .btn-inquiry:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(37, 99, 235, 0.4);
+        }
+
+        /* ==================== 模态框 ==================== */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            padding: 1rem;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 20px;
+            width: 100%;
+            max-width: 480px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
+            overflow: hidden;
+        }
+
+        .modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1.25rem 1.5rem;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .modal-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .modal-close {
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--bg-light);
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2rem;
+            color: var(--text-gray);
+            transition: all 0.2s ease;
+        }
+
+        .modal-close:hover {
+            background: #fee2e2;
+            color: #ef4444;
+        }
+
+        .modal-body {
+            padding: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .form-label .required {
+            color: #ef4444;
+            margin-left: 2px;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1px solid #e5e7eb;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            color: var(--text-dark);
+            background: var(--white);
+            transition: all 0.2s ease;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .form-input.error {
+            border-color: #ef4444;
+            box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
+        }
+
+        .form-textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .form-error-text {
+            font-size: 0.8rem;
+            color: #ef4444;
+            margin-top: 0.35rem;
+            display: none;
+        }
+
+        .form-error-text.visible {
+            display: block;
+        }
+
+        .form-success {
+            display: none;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .form-success.visible {
+            display: block;
+        }
+
+        .form-success-icon {
+            width: 64px;
+            height: 64px;
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-size: 2rem;
+            color: #fff;
+        }
+
+        .form-success-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .form-success-text {
+            color: var(--text-gray);
+            font-size: 0.95rem;
+        }
+
+        .modal-footer {
+            padding: 1rem 1.5rem;
+            border-top: 1px solid #e5e7eb;
+            display: flex;
+            gap: 0.75rem;
+            justify-content: flex-end;
+        }
+
+        .btn-modal {
+            padding: 0.75rem 1.5rem;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: none;
+        }
+
+        .btn-modal-cancel {
+            background: var(--bg-light);
+            color: var(--text-gray);
+        }
+
+        .btn-modal-cancel:hover {
+            background: #e5e7eb;
+        }
+
+        .btn-modal-submit {
+            background: var(--primary-color);
+            color: var(--white);
+            min-width: 100px;
+        }
+
+        .btn-modal-submit:hover {
+            background: var(--primary-dark);
+        }
+
+        .btn-modal-submit:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+
+        [dir="rtl"] .modal-footer {
+            flex-direction: row-reverse;
+        }
+
+        [dir="rtl"] .form-input,
+        [dir="rtl"] .form-textarea {
+            text-align: right;
+        }
+
+        [dir="rtl"] .form-label .required {
+            margin-left: 0;
+            margin-right: 2px;
+        }
     </style>
+    <!-- FontAwesome 图标库 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
 <body>
     <!-- 导航栏 -->
@@ -616,6 +862,7 @@
         <div class="nav-right">
             <ul class="nav-links">
                 <li><a href="#products" data-i18n="nav_products">产品中心</a></li>
+                <li><a href="about.html" data-i18n="nav_about">关于我们</a></li>
                 <li><a href="#contact" data-i18n="nav_contact">联系我们</a></li>
             </ul>
             <div class="lang-selector" id="langSelector">
@@ -794,7 +1041,55 @@
         <div class="footer-contact reveal">
             <p><span data-i18n="footer_address">地址：陕西省西安市</span></p>
         </div>
+
+        <!-- 发送邮件按钮 -->
+        <div class="inquiry-section reveal">
+            <button class="btn-inquiry" onclick="openInquiryModal()">
+                <i class="fas fa-paper-plane"></i>
+                <span data-i18n="btn_send_email">发送邮件</span>
+            </button>
+        </div>
     </footer>
+
+    <!-- 询价模态框 -->
+    <div class="modal-overlay" id="inquiryModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" data-i18n="form_title">发送询价</h3>
+                <button class="modal-close" onclick="closeInquiryModal()">&times;</button>
+            </div>
+            <form id="inquiryForm" class="modal-body">
+                <div class="form-group">
+                    <label class="form-label"><span data-i18n="form_name">姓名</span><span class="required">*</span></label>
+                    <input type="text" class="form-input" id="formName" name="name" required>
+                    <div class="form-error-text" id="nameError" data-i18n="form_required">此项为必填项</div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label"><span data-i18n="form_email">邮箱地址</span><span class="required">*</span></label>
+                    <input type="email" class="form-input" id="formEmail" name="email" required>
+                    <div class="form-error-text" id="emailError" data-i18n="form_invalid_email">请输入有效的邮箱地址</div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label"><span data-i18n="form_product">产品名称</span></label>
+                    <input type="text" class="form-input" id="formProduct" name="product" readonly>
+                </div>
+                <div class="form-group">
+                    <label class="form-label"><span data-i18n="form_message">留言内容</span><span class="required">*</span></label>
+                    <textarea class="form-input form-textarea" id="formMessage" name="message" required></textarea>
+                    <div class="form-error-text" id="messageError" data-i18n="form_required">此项为必填项</div>
+                </div>
+            </form>
+            <div class="form-success" id="formSuccess">
+                <div class="form-success-icon"><i class="fas fa-check"></i></div>
+                <div class="form-success-title" data-i18n="form_success_title">发送成功！</div>
+                <div class="form-success-text" data-i18n="form_success">我们会尽快与您联系。</div>
+            </div>
+            <div class="modal-footer" id="modalFooter">
+                <button type="button" class="btn-modal btn-modal-cancel" onclick="closeInquiryModal()" data-i18n="form_close">关闭</button>
+                <button type="button" class="btn-modal btn-modal-submit" id="submitBtn" onclick="submitInquiryForm()" data-i18n="form_submit">提交</button>
+            </div>
+        </div>
+    </div>
 
     <!-- 回到顶部按钮 -->
     <button class="back-to-top" id="backToTop" title="回到顶部">
@@ -807,6 +1102,7 @@
             zh: {
                 logo: "西恒电气",
                 nav_products: "产品中心",
+                nav_about: "关于我们",
                 nav_contact: "联系我们",
                 hero_title: "工业电气传动控制专家",
                 hero_subtitle: "专注于软起动器与变频器研发制造，为客户提供可靠、高效的电气传动解决方案",
@@ -849,11 +1145,25 @@
                 contact_phone: "电话：139 1179 7139",
                 contact_wechat: "微信：thtlvp",
                 footer_address: "地址：陕西省西安市",
-                back_to_top: "回到顶部"
+                back_to_top: "回到顶部",
+                btn_send_email: "发送邮件",
+                form_title: "发送询价",
+                form_name: "姓名",
+                form_email: "邮箱地址",
+                form_product: "产品名称",
+                form_message: "留言内容",
+                form_submit: "提交",
+                form_sending: "发送中...",
+                form_success_title: "发送成功！",
+                form_success: "我们会尽快与您联系。",
+                form_close: "关闭",
+                form_required: "此项为必填项",
+                form_invalid_email: "请输入有效的邮箱地址"
             },
             en: {
                 logo: "XIHENG Electric",
                 nav_products: "Products",
+                nav_about: "About Us",
                 nav_contact: "Contact",
                 hero_title: "Industrial Electrical Drive Control Expert",
                 hero_subtitle: "Specialized in R&D and manufacturing of soft starters and variable frequency drives, providing reliable and efficient electrical drive solutions",
@@ -896,12 +1206,25 @@
                 contact_phone: "Tel: 139 1179 7139",
                 contact_wechat: "WeChat: thtlvp",
                 footer_address: "Address: Xi'an, Shaanxi Province",
-                back_to_top: "Back to Top"
+                btn_send_email: "Send Email",
+                form_title: "Send Inquiry",
+                form_name: "Name",
+                form_email: "Email Address",
+                form_product: "Product Name",
+                form_message: "Message",
+                form_submit: "Submit",
+                form_sending: "Sending...",
+                form_success_title: "Success!",
+                form_success: "We will contact you soon.",
+                form_close: "Close",
+                form_required: "This field is required",
+                form_invalid_email: "Please enter a valid email address"
             },
             ar: {
                 // 阿拉伯语翻译 - 需要人工校对
                 logo: "شيهنغ للكهرباء",
                 nav_products: "المنتجات",
+                nav_about: "من نحن",
                 nav_contact: "اتصل بنا",
                 hero_title: "خبير في أنظمة القيادة الكهربائية الصناعية",
                 hero_subtitle: "متخصصون في البحث والتطوير والتصنيع لمفاتيح التشغيل الناعمة ومحركات التردد المتغير، نقدم حلولاً موثوقة وفعالة لأنظمة القيادة الكهربائية",
@@ -950,6 +1273,7 @@
                 // Русский перевод - требуется проверка
                 logo: "Сихэн Электрик",
                 nav_products: "Продукция",
+                nav_about: "О нас",
                 nav_contact: "Контакты",
                 hero_title: "Эксперт в области промышленных электроприводов",
                 hero_subtitle: "Специализируемся на разработке и производстве устройств плавного пуска и частотных преобразователей, предоставляем надежные и эффективные решения для электроприводов",
@@ -998,9 +1322,10 @@
                 // O'zbek tarjimasi - tekshirish talab qilinadi
                 logo: "Xiheng Elektr",
                 nav_products: "Mahsulotlar",
+                nav_about: "Biz haqimizda",
                 nav_contact: "Aloqa",
                 hero_title: "Sanoat elektr yuritma nazorati mutaxassisi",
-                hero_subtitle: " yumshoq ishga tushirgichlar va chastotali o'zgartirgichlarni ishlab chiqarish va tadqiq qilishga ixtisoslashgan, ishonchli va samarali elektr yuritma yechimlarini taqdim etadi",
+                hero_subtitle: "Yumshoq ishga tushirgichlar va chastotali o'zgartirgichlarni ishlab chiqarish va tadqiq qilishga ixtisoslashgan, ishonchli va samarali elektr yuritma yechimlarini taqdim etadi",
                 section_title: "Asosiy mahsulotlar",
                 product1_title: "XTR-E seriyali past kuchlanishli yumshoq ishga tushirgich",
                 product1_desc: "Xitoycha LCD ekranga ega aqlli yumshoq ishga tushirgich, intuitiv boshqaruv, aniq parametr sozlamalari.",
@@ -1091,13 +1416,13 @@
             document.title = translations[lang].footer_company + ' - ' + translations[lang].nav_products;
         }
 
-        // 切换下拉菜单
+        // 语言按钮点击事件
         langBtn.addEventListener('click', (e) => {
             e.stopPropagation();
             langSelector.classList.toggle('open');
         });
 
-        // 点击语言选项
+        // 语言选项点击
         document.querySelectorAll('.lang-option').forEach(option => {
             option.addEventListener('click', () => {
                 setLanguage(option.dataset.lang);
@@ -1105,7 +1430,7 @@
             });
         });
 
-        // 点击外部关闭下拉菜单
+        // 点击其他地方关闭语言选择器
         document.addEventListener('click', () => {
             langSelector.classList.remove('open');
         });
@@ -1113,7 +1438,7 @@
         // 初始化语言
         setLanguage(currentLang);
 
-        // ==================== 滚动渐现动画 ====================
+        // ==================== 滚动显示动画 ====================
         const observerOptions = {
             root: null,
             rootMargin: '0px',
@@ -1128,23 +1453,19 @@
             });
         }, observerOptions);
 
-        // 观察所有需要动画的元素
         document.querySelectorAll('.reveal').forEach(el => {
             revealObserver.observe(el);
         });
 
         // ==================== 导航栏滚动效果 ====================
         const navbar = document.querySelector('.navbar');
-        let lastScrollY = 0;
 
         function handleNavbarScroll() {
-            const scrollY = window.scrollY;
-            if (scrollY > 50) {
+            if (window.scrollY > 50) {
                 navbar.classList.add('scrolled');
             } else {
                 navbar.classList.remove('scrolled');
             }
-            lastScrollY = scrollY;
         }
 
         window.addEventListener('scroll', handleNavbarScroll, { passive: true });
@@ -1169,9 +1490,202 @@
             });
         });
 
-        // 初始化
+        // 初始化导航栏和回到顶部按钮状态
         handleNavbarScroll();
         handleBackToTopVisibility();
+
+        // ==================== 分享功能 ====================
+        function getShareText() {
+            const heroTitle = document.querySelector('.hero-content h1')?.textContent || '';
+            const heroSubtitle = document.querySelector('.hero-content p')?.textContent || '';
+            return heroTitle + ' - ' + heroSubtitle;
+        }
+
+        function getShareSubject() {
+            const prefix = translations[currentLang]?.share_subject_prefix || '推荐产品：';
+            return prefix + '西恒电气';
+        }
+
+        function shareOnFacebook() {
+            const url = encodeURIComponent(window.location.href);
+            window.open(`https://www.facebook.com/share.php?u=${url}`, '_blank', 'width=600,height=400');
+        }
+
+        function shareOnTwitter() {
+            const url = encodeURIComponent(window.location.href);
+            const text = encodeURIComponent(getShareText());
+            window.open(`https://twitter.com/intent/tweet?url=${url}&text=${text}`, '_blank', 'width=600,height=400');
+        }
+
+        function shareOnLinkedIn() {
+            const url = encodeURIComponent(window.location.href);
+            window.open(`https://www.linkedin.com/sharing/share-offsite/?url=${url}`, '_blank', 'width=600,height=400');
+        }
+
+        function shareOnWhatsApp() {
+            const url = encodeURIComponent(window.location.href);
+            const text = encodeURIComponent(getShareText());
+            window.open(`https://api.whatsapp.com/send?text=${text}%20${url}`, '_blank');
+        }
+
+        function shareOnPinterest() {
+            const url = encodeURIComponent(window.location.href);
+            const text = encodeURIComponent(getShareText());
+            window.open(`https://pinterest.com/pin/create/button/?url=${url}&description=${text}`, '_blank', 'width=600,height=400');
+        }
+
+        function shareViaEmail() {
+            const url = window.location.href;
+            const subject = encodeURIComponent(getShareSubject());
+            const body = encodeURIComponent(getShareText() + '\n\n' + url);
+            window.location.href = `mailto:?subject=${subject}&body=${body}`;
+        }
+
+        // ==================== 询价弹窗 ====================
+        const inquiryModal = document.getElementById('inquiryModal');
+        const inquiryForm = document.getElementById('inquiryForm');
+        const formSuccess = document.getElementById('formSuccess');
+        const modalFooter = document.getElementById('modalFooter');
+        const submitBtn = document.getElementById('submitBtn');
+        const formProduct = document.getElementById('formProduct');
+
+        function openInquiryModal(productName) {
+            formProduct.value = productName || '';
+            inquiryForm.reset();
+            formProduct.value = productName || '';
+            inquiryForm.style.display = 'block';
+            formSuccess.classList.remove('visible');
+            modalFooter.style.display = 'flex';
+            submitBtn.disabled = false;
+            submitBtn.textContent = translations[currentLang]?.form_submit || '提交';
+            document.querySelectorAll('.form-input').forEach(input => input.classList.remove('error'));
+            document.querySelectorAll('.form-error-text').forEach(error => error.classList.remove('visible'));
+            inquiryModal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeInquiryModal() {
+            inquiryModal.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        inquiryModal.addEventListener('click', (e) => {
+            if (e.target === inquiryModal) {
+                closeInquiryModal();
+            }
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && inquiryModal.classList.contains('active')) {
+                closeInquiryModal();
+            }
+        });
+
+        function validateEmail(email) {
+            const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return re.test(email);
+        }
+
+        async function submitInquiryForm() {
+            const name = document.getElementById('formName').value.trim();
+            const email = document.getElementById('formEmail').value.trim();
+            const product = document.getElementById('formProduct').value.trim();
+            const message = document.getElementById('formMessage').value.trim();
+
+            let isValid = true;
+
+            if (!name) {
+                document.getElementById('formName').classList.add('error');
+                document.getElementById('nameError').classList.add('visible');
+                isValid = false;
+            } else {
+                document.getElementById('formName').classList.remove('error');
+                document.getElementById('nameError').classList.remove('visible');
+            }
+
+            if (!email || !validateEmail(email)) {
+                document.getElementById('formEmail').classList.add('error');
+                document.getElementById('emailError').classList.add('visible');
+                isValid = false;
+            } else {
+                document.getElementById('formEmail').classList.remove('error');
+                document.getElementById('emailError').classList.remove('visible');
+            }
+
+            if (!message) {
+                document.getElementById('formMessage').classList.add('error');
+                document.getElementById('messageError').classList.add('visible');
+                isValid = false;
+            } else {
+                document.getElementById('formMessage').classList.remove('error');
+                document.getElementById('messageError').classList.remove('visible');
+            }
+
+            if (!isValid) return;
+
+            submitBtn.disabled = true;
+            submitBtn.textContent = translations[currentLang]?.form_sending || '发送中...';
+
+            try {
+                const response = await fetch('https://formspree.io/f/mojpkrpy', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        name: name,
+                        email: email,
+                        product: product,
+                        message: message
+                    })
+                });
+
+                if (response.ok) {
+                    inquiryForm.style.display = 'none';
+                    modalFooter.style.display = 'none';
+                    formSuccess.classList.add('visible');
+                } else {
+                    throw new Error('Form submission failed');
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert(translations[currentLang]?.form_error || '发送失败，请稍后重试。');
+                submitBtn.disabled = false;
+                submitBtn.textContent = translations[currentLang]?.form_submit || '提交';
+            }
+        }
+
+        // 绑定询价按钮事件
+        document.querySelectorAll('[data-product]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const productName = btn.dataset.product;
+                openInquiryModal(productName);
+            });
+        });
+
+        // 绑定提交按钮事件
+        submitBtn.addEventListener('click', submitInquiryForm);
+
+        // 分享按钮事件绑定
+        const shareModal = document.getElementById('shareModal');
+        if (shareModal) {
+            document.querySelectorAll('.share-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    shareModal.classList.add('active');
+                });
+            });
+
+            shareModal.querySelector('.close-modal')?.addEventListener('click', () => {
+                shareModal.classList.remove('active');
+            });
+
+            shareModal.addEventListener('click', (e) => {
+                if (e.target === shareModal) {
+                    shareModal.classList.remove('active');
+                }
+            });
+        }
     </script>
 </body>
 </html>

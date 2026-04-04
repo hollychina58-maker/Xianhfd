@@ -4,11 +4,31 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>XTR-G低压软起动控制柜 - 西安西恒电气科技有限公司</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        :root { --primary-color: #2563eb; --primary-dark: #1d4ed8; --text-dark: #1f2937; --text-gray: #6b7280; --bg-light: #f3f4f6; --white: #ffffff; --card-shadow: 0 4px 20px rgba(0, 0, 0, 0.08); --radius: 16px; --transition: all 0.3s ease; --navbar-bg: rgba(255, 255, 255, 0.75); --navbar-bg-scrolled: rgba(255, 255, 255, 0.95); }
+        :root {
+            --primary-color: #2563eb;
+            --primary-dark: #1d4ed8;
+            --text-dark: #1f2937;
+            --text-gray: #6b7280;
+            --bg-light: #f3f4f6;
+            --white: #ffffff;
+            --card-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            --radius: 16px;
+            --transition: all 0.3s ease;
+            --navbar-bg: rgba(255, 255, 255, 0.75);
+            --navbar-bg-scrolled: rgba(255, 255, 255, 0.95);
+        }
         html { scroll-behavior: smooth; }
-        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; line-height: 1.6; color: var(--text-dark); background: linear-gradient(135deg, #f0f4f8 0%, #e2e8f0 100%); min-height: 100vh; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background: linear-gradient(135deg, #f0f4f8 0%, #e2e8f0 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
         [dir="rtl"] { direction: rtl; text-align: right; }
         [dir="rtl"] .nav-links { flex-direction: row-reverse; }
         [dir="rtl"] .feature-item { flex-direction: row-reverse; }
@@ -19,7 +39,19 @@
         [dir="rtl"] .breadcrumb { flex-direction: row-reverse; }
         [dir="rtl"] .breadcrumb-separator { transform: rotate(180deg); }
         [lang="ar"] { font-family: 'Segoe UI', Tahoma, 'Arial', sans-serif; }
-        .navbar { position: fixed; top: 0; left: 0; right: 0; height: 70px; background: var(--navbar-bg); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-bottom: 1px solid rgba(255, 255, 255, 0.3); z-index: 1000; display: flex; align-items: center; justify-content: space-between; padding: 0 5%; box-shadow: 0 2px 20px rgba(0, 0, 0, 0.05); transition: all 0.3s ease; }
+
+        .navbar {
+            position: fixed; top: 0; left: 0; right: 0; height: 70px;
+            background: var(--navbar-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+            z-index: 1000;
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 0 5%;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
         .navbar.scrolled { background: var(--navbar-bg-scrolled); box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1); }
         .nav-left { display: flex; align-items: center; gap: 1rem; }
         .logo { font-size: 1.4rem; font-weight: 700; color: var(--primary-color); letter-spacing: -0.5px; text-decoration: none; }
@@ -29,6 +61,7 @@
         .nav-links a:hover { color: var(--primary-color); background: rgba(37, 99, 235, 0.08); }
         .back-home { display: flex; align-items: center; gap: 0.5rem; text-decoration: none; color: var(--text-gray); font-size: 0.9rem; padding: 0.4rem 0.8rem; border-radius: 8px; transition: var(--transition); }
         .back-home:hover { color: var(--primary-color); background: rgba(37, 99, 235, 0.08); }
+
         .lang-selector { position: relative; margin-left: 1rem; }
         .lang-btn { display: flex; align-items: center; gap: 0.5rem; padding: 0.5rem 0.75rem; background: rgba(37, 99, 235, 0.08); border: 1px solid rgba(37, 99, 235, 0.2); border-radius: 8px; cursor: pointer; font-size: 0.9rem; color: var(--text-dark); transition: var(--transition); }
         .lang-btn:hover { background: rgba(37, 99, 235, 0.15); }
@@ -43,12 +76,14 @@
         .lang-option.active { background: rgba(37, 99, 235, 0.12); color: var(--primary-color); }
         .lang-option .flag { font-size: 1.2rem; }
         .lang-option .lang-name { font-size: 0.9rem; }
+
         .breadcrumb-container { padding-top: 90px; padding-left: 5%; padding-right: 5%; }
         .breadcrumb { display: flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; color: var(--text-gray); }
         .breadcrumb a { color: var(--text-gray); text-decoration: none; transition: color 0.2s ease; }
         .breadcrumb a:hover { color: var(--primary-color); }
         .breadcrumb-separator { color: #d1d5db; }
         .breadcrumb-current { color: var(--text-dark); font-weight: 500; }
+
         .product-detail { max-width: 1200px; margin: 0 auto; padding: 30px 5% 80px; }
         .product-header { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; margin-bottom: 3rem; }
         .product-image-container { background: var(--white); border-radius: var(--radius); padding: 2rem; box-shadow: var(--card-shadow); display: flex; align-items: center; justify-content: center; }
@@ -57,21 +92,25 @@
         .product-title { font-size: 2rem; font-weight: 700; color: var(--text-dark); margin-bottom: 0.5rem; }
         .product-subtitle { font-size: 1.1rem; color: var(--text-gray); margin-bottom: 1.5rem; }
         .product-desc { font-size: 1rem; color: var(--text-gray); line-height: 1.8; margin-bottom: 2rem; }
+
         .action-buttons { display: flex; gap: 1rem; flex-wrap: wrap; }
         .btn { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.75rem 1.5rem; border-radius: 10px; font-size: 0.95rem; font-weight: 500; text-decoration: none; transition: var(--transition); cursor: pointer; border: none; }
         .btn-primary { background: var(--primary-color); color: var(--white); }
         .btn-primary:hover { background: var(--primary-dark); transform: translateY(-2px); }
         .btn-secondary { background: var(--white); color: var(--text-dark); border: 1px solid #e5e7eb; }
         .btn-secondary:hover { border-color: var(--primary-color); color: var(--primary-color); }
+
         .detail-card { background: var(--white); border-radius: var(--radius); padding: 2rem; margin-bottom: 2rem; box-shadow: var(--card-shadow); }
         .detail-card-title { font-size: 1.3rem; font-weight: 600; color: var(--text-dark); margin-bottom: 1.5rem; padding-bottom: 0.75rem; border-bottom: 2px solid var(--bg-light); }
         .detail-card-title::before { content: ''; display: inline-block; width: 4px; height: 1.2rem; background: var(--primary-color); margin-right: 0.75rem; vertical-align: middle; border-radius: 2px; }
         [dir="rtl"] .detail-card-title::before { margin-right: 0; margin-left: 0.75rem; }
+
         .features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
         .feature-item { display: flex; align-items: flex-start; gap: 1rem; }
         .feature-icon { flex-shrink: 0; width: 48px; height: 48px; background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; }
         .feature-content h4 { font-size: 1rem; font-weight: 600; color: var(--text-dark); margin-bottom: 0.25rem; }
         .feature-content p { font-size: 0.85rem; color: var(--text-gray); line-height: 1.5; }
+
         .spec-table-container { overflow-x: auto; -webkit-overflow-scrolling: touch; }
         .spec-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
         .spec-table th, .spec-table td { padding: 1rem; text-align: left; border-bottom: 1px solid #e5e7eb; }
@@ -79,11 +118,13 @@
         .spec-table tr:hover { background: rgba(37, 99, 235, 0.02); }
         .spec-table td { color: var(--text-gray); }
         .spec-group-header { background: #eff6ff !important; color: var(--primary-color) !important; font-weight: 600; }
+
         .applications-list { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
         .application-item { display: flex; align-items: center; gap: 0.75rem; padding: 1rem; background: var(--bg-light); border-radius: 10px; transition: var(--transition); }
         .application-item:hover { background: #dbeafe; }
         .application-item .icon { font-size: 1.5rem; }
         .application-item span { font-size: 0.9rem; font-weight: 500; color: var(--text-dark); }
+
         .footer { background: var(--text-dark); color: var(--white); padding: 50px 5%; text-align: center; }
         .footer-company { font-size: 1.3rem; font-weight: 600; margin-bottom: 0.75rem; }
         .footer-slogan { font-size: 1rem; color: rgba(255, 255, 255, 0.7); margin-bottom: 1.5rem; }
@@ -91,26 +132,91 @@
         .footer-contact-person .contact-divider { color: rgba(255, 255, 255, 0.3); }
         [dir="rtl"] .footer-contact-person { flex-direction: row-reverse; }
         .footer-contact { font-size: 0.85rem; color: rgba(255, 255, 255, 0.5); padding-top: 1rem; border-top: 1px solid rgba(255, 255, 255, 0.1); }
+
         .back-to-top { position: fixed; bottom: 30px; right: 20px; width: 50px; height: 50px; background: var(--primary-color); color: var(--white); border: none; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; box-shadow: 0 4px 20px rgba(37, 99, 235, 0.3); opacity: 0; visibility: hidden; transform: translateY(20px); transition: all 0.3s ease; z-index: 999; }
         .back-to-top.visible { opacity: 1; visibility: visible; transform: translateY(0); }
         .back-to-top:hover { background: var(--primary-dark); transform: translateY(-3px); }
+
         .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; }
         .reveal.visible { opacity: 1; transform: translateY(0); }
+
         @media (max-width: 1023px) { .product-header { grid-template-columns: 1fr; gap: 2rem; } .features-grid { grid-template-columns: repeat(2, 1fr); } .applications-list { grid-template-columns: repeat(2, 1fr); } }
-        @media (max-width: 768px) { .navbar { height: 60px; padding: 0 4%; } .logo { font-size: 1.2rem; } .nav-right { gap: 0.5rem; } .nav-links { display: none; } .lang-btn { padding: 0.4rem 0.6rem; font-size: 0.8rem; } .lang-btn .lang-text { display: none; } .breadcrumb-container { padding-top: 80px; } .product-detail { padding: 20px 4% 60px; } .product-title { font-size: 1.5rem; } .product-image-container { padding: 1rem; } .product-image { max-height: 280px; } .detail-card { padding: 1.5rem; } .features-grid { grid-template-columns: 1fr; } .applications-list { grid-template-columns: 1fr; } .spec-table th, .spec-table td { padding: 0.75rem; font-size: 0.85rem; } .action-buttons { flex-direction: column; } .btn { justify-content: center; } .back-to-top { width: 44px; height: 44px; bottom: 20px; right: 15px; } }
+        @media (max-width: 768px) { .navbar { height: 60px; padding: 0 4%; } .logo { font-size: 1.2rem; } .nav-right { gap: 0.5rem; } .nav-links { display: none; } .lang-btn { padding: 0.4rem 0.6rem; font-size: 0.8rem; } .lang-btn .lang-text { display: none; } .breadcrumb-container { padding-top: 80px; } .product-detail { padding: 20px 4% 60px; } .product-title { font-size: 1.5rem; } .product-image-container { padding: 1rem; } .product-image { max-height: 280px; } .detail-card { padding: 1.5rem; } .features-grid { grid-template-columns: 1fr; } .applications-list { grid-template-columns: 1fr; } .spec-table th, .spec-table td { padding: 0.75rem; font-size: 0.85rem; } .action-buttons { flex-direction: column; } .btn { justify-content: center; } .back-to-top { width: 44px; height: 44px; bottom: 20px; right: 15px; } .share-section { padding: 0.75rem 0; } .share-btn { width: 36px; height: 36px; font-size: 0.9rem; } .modal-content { margin: 10px; max-height: 90vh; overflow-y: auto; } }
+
+        /* 分享按钮区域 */
+        .share-section { padding: 1rem 0; margin-bottom: 1rem; border-top: 1px solid #e5e7eb; border-bottom: 1px solid #e5e7eb; }
+        .share-title { font-size: 0.9rem; color: var(--text-gray); margin-bottom: 0.75rem; text-align: center; }
+        .share-buttons { display: flex; justify-content: center; gap: 0.75rem; flex-wrap: wrap; }
+        .share-btn { display: inline-flex; align-items: center; justify-content: center; width: 42px; height: 42px; border-radius: 50%; border: none; cursor: pointer; transition: all 0.3s ease; font-size: 1.1rem; color: #fff; }
+        .share-btn:hover { transform: translateY(-3px); box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2); }
+        .share-btn.facebook { background: #1877f2; }
+        .share-btn.twitter { background: #000000; }
+        .share-btn.linkedin { background: #0a66c2; }
+        .share-btn.whatsapp { background: #25d366; }
+        .share-btn.pinterest { background: #e60023; }
+        .share-btn.email { background: #6b7280; }
+        [dir="rtl"] .share-buttons { flex-direction: row-reverse; }
+
+        /* 询价按钮 */
+        .inquiry-section { text-align: center; padding: 1.5rem; margin-top: 1rem; }
+        .btn-inquiry { display: inline-flex; align-items: center; gap: 0.5rem; padding: 1rem 2rem; background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%); color: var(--white); border: none; border-radius: 12px; font-size: 1rem; font-weight: 600; cursor: pointer; transition: all 0.3s ease; box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3); }
+        .btn-inquiry:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(37, 99, 235, 0.4); }
+
+        /* 模态框 */
+        .modal-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0, 0, 0, 0.6); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; z-index: 2000; padding: 1rem; }
+        .modal-overlay.active { display: flex; }
+        .modal-content { background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-radius: 20px; width: 100%; max-width: 480px; box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25); overflow: hidden; }
+        .modal-header { display: flex; align-items: center; justify-content: space-between; padding: 1.25rem 1.5rem; border-bottom: 1px solid #e5e7eb; }
+        .modal-title { font-size: 1.25rem; font-weight: 600; color: var(--text-dark); }
+        .modal-close { width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; background: var(--bg-light); border: none; border-radius: 50%; cursor: pointer; font-size: 1.2rem; color: var(--text-gray); transition: all 0.2s ease; }
+        .modal-close:hover { background: #fee2e2; color: #ef4444; }
+        .modal-body { padding: 1.5rem; }
+        .form-group { margin-bottom: 1.25rem; }
+        .form-label { display: block; font-size: 0.9rem; font-weight: 500; color: var(--text-dark); margin-bottom: 0.5rem; }
+        .form-label .required { color: #ef4444; margin-left: 2px; }
+        [dir="rtl"] .form-label .required { margin-left: 0; margin-right: 2px; }
+        .form-input { width: 100%; padding: 0.75rem 1rem; border: 1px solid #e5e7eb; border-radius: 10px; font-size: 0.95rem; color: var(--text-dark); background: var(--white); transition: all 0.2s ease; }
+        .form-input:focus { outline: none; border-color: var(--primary-color); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1); }
+        .form-input.error { border-color: #ef4444; box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1); }
+        .form-textarea { min-height: 100px; resize: vertical; }
+        .form-error-text { font-size: 0.8rem; color: #ef4444; margin-top: 0.35rem; display: none; }
+        .form-error-text.visible { display: block; }
+        .form-success { display: none; text-align: center; padding: 2rem; }
+        .form-success.visible { display: block; }
+        .form-success-icon { width: 64px; height: 64px; background: linear-gradient(135deg, #10b981 0%, #059669 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; font-size: 2rem; color: #fff; }
+        .form-success-title { font-size: 1.25rem; font-weight: 600; color: var(--text-dark); margin-bottom: 0.5rem; }
+        .form-success-text { color: var(--text-gray); font-size: 0.95rem; }
+        .modal-footer { padding: 1rem 1.5rem; border-top: 1px solid #e5e7eb; display: flex; gap: 0.75rem; justify-content: flex-end; }
+        .btn-modal { padding: 0.75rem 1.5rem; border-radius: 10px; font-size: 0.95rem; font-weight: 500; cursor: pointer; transition: all 0.2s ease; border: none; }
+        .btn-modal-cancel { background: var(--bg-light); color: var(--text-gray); }
+        .btn-modal-cancel:hover { background: #e5e7eb; }
+        .btn-modal-submit { background: var(--primary-color); color: var(--white); min-width: 100px; }
+        .btn-modal-submit:hover { background: var(--primary-dark); }
+        .btn-modal-submit:disabled { opacity: 0.7; cursor: not-allowed; }
+        [dir="rtl"] .modal-footer { flex-direction: row-reverse; }
+        [dir="rtl"] .form-input, [dir="rtl"] .form-textarea { text-align: right; }
     </style>
 </head>
 <body>
     <nav class="navbar">
-        <div class="nav-left"><a href="index.html" class="logo" data-i18n="logo">西恒电气</a></div>
+        <div class="nav-left">
+            <a href="index.html" class="logo" data-i18n="logo">西恒电气</a>
+        </div>
         <div class="nav-right">
-            <a href="index.html" class="back-home"><span>←</span><span data-i18n="back_home">返回首页</span></a>
+            <a href="index.html" class="back-home">
+                <span>←</span>
+                <span data-i18n="back_home">返回首页</span>
+            </a>
             <ul class="nav-links">
                 <li><a href="index.html#products" data-i18n="nav_products">产品中心</a></li>
                 <li><a href="index.html#contact" data-i18n="nav_contact">联系我们</a></li>
             </ul>
             <div class="lang-selector" id="langSelector">
-                <button class="lang-btn" id="langBtn"><span class="flag" id="currentFlag">🇨🇳</span><span class="lang-text" id="currentLangName">中文</span><span class="arrow">▼</span></button>
+                <button class="lang-btn" id="langBtn">
+                    <span class="flag" id="currentFlag">🇨🇳</span>
+                    <span class="lang-text" id="currentLangName">中文</span>
+                    <span class="arrow">▼</span>
+                </button>
                 <div class="lang-dropdown" id="langDropdown">
                     <div class="lang-option" data-lang="zh"><span class="flag">🇨🇳</span><span class="lang-name">中文</span></div>
                     <div class="lang-option" data-lang="en"><span class="flag">🇬🇧</span><span class="lang-name">English</span></div>
@@ -141,9 +247,41 @@
                 <h1 class="product-title" data-i18n="product_title">XTR-G低压软起动控制柜</h1>
                 <p class="product-subtitle" data-i18n="product_subtitle">一拖一/一拖二柜式软起动装置</p>
                 <p class="product-desc" data-i18n="product_desc_full">XTR-G低压软起动控制柜是将软起动器、断路器、接触器、继电器等电气元件集成于一体的成套控制设备。支持一拖一或一拖二配置，可根据用户需求灵活定制。出厂前已完成全部调试，现场只需连接电源线和电机线即可投入使用，大大缩短了安装调试周期。可选配触摸屏人机界面，实现更直观的操作和监控。</p>
+
+                <!-- 分享按钮区域 -->
+                <div class="share-section">
+                    <div class="share-title" data-i18n="share_title">分享到</div>
+                    <div class="share-buttons">
+                        <button class="share-btn facebook" onclick="shareOnFacebook()" title="Facebook" aria-label="Share on Facebook">
+                            <i class="fab fa-facebook-f"></i>
+                        </button>
+                        <button class="share-btn twitter" onclick="shareOnTwitter()" title="X (Twitter)" aria-label="Share on X">
+                            <i class="fab fa-x-twitter"></i>
+                        </button>
+                        <button class="share-btn linkedin" onclick="shareOnLinkedIn()" title="LinkedIn" aria-label="Share on LinkedIn">
+                            <i class="fab fa-linkedin-in"></i>
+                        </button>
+                        <button class="share-btn whatsapp" onclick="shareOnWhatsApp()" title="WhatsApp" aria-label="Share on WhatsApp">
+                            <i class="fab fa-whatsapp"></i>
+                        </button>
+                        <button class="share-btn pinterest" onclick="shareOnPinterest()" title="Pinterest" aria-label="Share on Pinterest">
+                            <i class="fab fa-pinterest-p"></i>
+                        </button>
+                        <button class="share-btn email" onclick="shareViaEmail()" title="Email" aria-label="Share via Email">
+                            <i class="fas fa-envelope"></i>
+                        </button>
+                    </div>
+                </div>
+
                 <div class="action-buttons">
-                    <a href="docs/西恒电气电气拖动综合样本V22-2.pdf" class="btn btn-primary" download><span>📥</span><span data-i18n="btn_download">下载产品资料</span></a>
-                    <a href="index.html#contact" class="btn btn-secondary"><span>📞</span><span data-i18n="btn_inquiry">技术咨询</span></a>
+                    <a href="docs/西恒电气电气拖动综合样本V22-2.pdf" class="btn btn-primary" download>
+                        <span>📥</span>
+                        <span data-i18n="btn_download">下载产品资料</span>
+                    </a>
+                    <a href="index.html#contact" class="btn btn-secondary">
+                        <span>📞</span>
+                        <span data-i18n="btn_inquiry">技术咨询</span>
+                    </a>
                 </div>
             </div>
         </div>
@@ -151,12 +289,48 @@
         <div class="detail-card reveal">
             <h2 class="detail-card-title" data-i18n="section_features">产品特点</h2>
             <div class="features-grid">
-                <div class="feature-item"><div class="feature-icon">🏭</div><div class="feature-content"><h4 data-i18n="feature1_title">成套集成</h4><p data-i18n="feature1_desc">软起动器、断路器、接触器一体化集成</p></div></div>
-                <div class="feature-item"><div class="feature-icon">🔄</div><div class="feature-content"><h4 data-i18n="feature2_title">灵活配置</h4><p data-i18n="feature2_desc">支持一拖一、一拖二等多种配置方式</p></div></div>
-                <div class="feature-item"><div class="feature-icon">⚡</div><div class="feature-content"><h4 data-i18n="feature3_title">即装即用</h4><p data-i18n="feature3_desc">出厂调试完成，现场快速投运</p></div></div>
-                <div class="feature-item"><div class="feature-icon">📱</div><div class="feature-content"><h4 data-i18n="feature4_title">触摸屏HMI</h4><p data-i18n="feature4_desc">可选配触摸屏，操作更直观便捷</p></div></div>
-                <div class="feature-item"><div class="feature-icon">🛡️</div><div class="feature-content"><h4 data-i18n="feature5_title">完善保护</h4><p data-i18n="feature5_desc">短路、过载、缺相等全面保护</p></div></div>
-                <div class="feature-item"><div class="feature-icon">📊</div><div class="feature-content"><h4 data-i18n="feature6_title">远程监控</h4><p data-i18n="feature6_desc">支持上位机通讯，实现集中监控</p></div></div>
+                <div class="feature-item">
+                    <div class="feature-icon">🏭</div>
+                    <div class="feature-content">
+                        <h4 data-i18n="feature1_title">成套集成</h4>
+                        <p data-i18n="feature1_desc">软起动器、断路器、接触器一体化集成</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">🔄</div>
+                    <div class="feature-content">
+                        <h4 data-i18n="feature2_title">灵活配置</h4>
+                        <p data-i18n="feature2_desc">支持一拖一、一拖二等多种配置方式</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">⚡</div>
+                    <div class="feature-content">
+                        <h4 data-i18n="feature3_title">即装即用</h4>
+                        <p data-i18n="feature3_desc">出厂调试完成，现场快速投运</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">📱</div>
+                    <div class="feature-content">
+                        <h4 data-i18n="feature4_title">触摸屏HMI</h4>
+                        <p data-i18n="feature4_desc">可选配触摸屏，操作更直观便捷</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">🛡️</div>
+                    <div class="feature-content">
+                        <h4 data-i18n="feature5_title">完善保护</h4>
+                        <p data-i18n="feature5_desc">短路、过载、缺相等全面保护</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">📊</div>
+                    <div class="feature-content">
+                        <h4 data-i18n="feature6_title">远程监控</h4>
+                        <p data-i18n="feature6_desc">支持上位机通讯，实现集中监控</p>
+                    </div>
+                </div>
             </div>
         </div>
 
@@ -164,26 +338,76 @@
             <h2 class="detail-card-title" data-i18n="section_specs">技术规格</h2>
             <div class="spec-table-container">
                 <table class="spec-table">
-                    <thead><tr><th colspan="2" class="spec-group-header" data-i18n="spec_group_basic">基本参数</th></tr></thead>
+                    <thead>
+                        <tr>
+                            <th colspan="2" class="spec-group-header" data-i18n="spec_group_basic">基本参数</th>
+                        </tr>
+                    </thead>
                     <tbody>
-                        <tr><th data-i18n="spec_model">产品型号</th><td>XTR-G 系列</td></tr>
-                        <tr><th data-i18n="spec_voltage">额定电压</th><td>AC 380V ±15%</td></tr>
-                        <tr><th data-i18n="spec_power">适配功率</th><td>7.5kW ~ 500kW（单机）</td></tr>
-                        <tr><th data-i18n="spec_config">配置方式</th><td data-i18n="spec_config_value">一拖一、一拖二可选</td></tr>
-                        <tr><th data-i18n="spec_ip">防护等级</th><td>IP54（可选IP65）</td></tr>
+                        <tr>
+                            <th data-i18n="spec_model">产品型号</th>
+                            <td>XTR-G 系列</td>
+                        </tr>
+                        <tr>
+                            <th data-i18n="spec_voltage">额定电压</th>
+                            <td>AC 380V ±15%</td>
+                        </tr>
+                        <tr>
+                            <th data-i18n="spec_power">适配功率</th>
+                            <td>7.5kW ~ 500kW（单机）</td>
+                        </tr>
+                        <tr>
+                            <th data-i18n="spec_config">配置方式</th>
+                            <td data-i18n="spec_config_value">一拖一、一拖二可选</td>
+                        </tr>
+                        <tr>
+                            <th data-i18n="spec_ip">防护等级</th>
+                            <td>IP54（可选IP65）</td>
+                        </tr>
                     </tbody>
-                    <thead><tr><th colspan="2" class="spec-group-header" data-i18n="spec_group_control">控制功能</th></tr></thead>
+                    <thead>
+                        <tr>
+                            <th colspan="2" class="spec-group-header" data-i18n="spec_group_control">控制功能</th>
+                        </tr>
+                    </thead>
                     <tbody>
-                        <tr><th data-i18n="spec_start_mode">起动方式</th><td data-i18n="spec_start_mode_value">限流起动、斜坡起动、突跳起动、软停车</td></tr>
-                        <tr><th data-i18n="spec_control_mode">控制模式</th><td data-i18n="spec_control_mode_value">就地控制、远程控制、自动控制</td></tr>
-                        <tr><th data-i18n="spec_hmi">人机界面</h4><td data-i18n="spec_hmi_value">可选配触摸屏（7寸/10寸）</td></tr>
+                        <tr>
+                            <th data-i18n="spec_start_mode">起动方式</th>
+                            <td data-i18n="spec_start_mode_value">限流起动、斜坡起动、突跳起动、软停车</td>
+                        </tr>
+                        <tr>
+                            <th data-i18n="spec_control_mode">控制模式</th>
+                            <td data-i18n="spec_control_mode_value">就地控制、远程控制、自动控制</td>
+                        </tr>
+                        <tr>
+                            <th data-i18n="spec_hmi">人机界面</th>
+                            <td data-i18n="spec_hmi_value">可选配触摸屏（7寸/10寸）</td>
+                        </tr>
                     </tbody>
-                    <thead><tr><th colspan="2" class="spec-group-header" data-i18n="spec_group_protection">保护功能</th></tr></thead>
+                    <thead>
+                        <tr>
+                            <th colspan="2" class="spec-group-header" data-i18n="spec_group_protection">保护功能</th>
+                        </tr>
+                    </thead>
                     <tbody>
-                        <tr><th data-i18n="spec_protection">保护类型</th><td data-i18n="spec_protection_value">短路保护、过载保护、缺相保护、过压欠压保护、接地保护</td></tr>
-                        <tr><th data-i18n="spec_comm">通讯接口</th><td>RS485 / 以太网（可选）</td></tr>
+                        <tr>
+                            <th data-i18n="spec_protection">保护类型</th>
+                            <td data-i18n="spec_protection_value">短路保护、过载保护、缺相保护、过压欠压保护、接地保护</td>
+                        </tr>
+                        <tr>
+                            <th data-i18n="spec_comm">通讯接口</th>
+                            <td>RS485 / 以太网（可选）</td>
+                        </tr>
                     </tbody>
                 </table>
+            </div>
+
+            <!-- 询价按钮 -->
+            <div class="inquiry-section">
+                <button class="btn-inquiry" onclick="openInquiryModal()">
+                    <i class="fas fa-paper-plane"></i>
+                    <span data-i18n="btn_inquiry_product">询价此产品</span>
+                </button>
             </div>
         </div>
 
@@ -217,35 +441,379 @@
         </div>
     </footer>
 
-    <button class="back-to-top" id="backToTop">↑</button>
+    <button class="back-to-top" id="backToTop" title="回到顶部">↑</button>
+
+    <!-- 询价模态框 -->
+    <div class="modal-overlay" id="inquiryModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" data-i18n="form_title">发送询价</h3>
+                <button class="modal-close" onclick="closeInquiryModal()" aria-label="Close">&times;</button>
+            </div>
+            <form id="inquiryForm" class="modal-body">
+                <div class="form-group">
+                    <label class="form-label">
+                        <span data-i18n="form_name">姓名</span><span class="required">*</span>
+                    </label>
+                    <input type="text" class="form-input" id="formName" name="name" required>
+                    <div class="form-error-text" id="nameError" data-i18n="form_required">此项为必填项</div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">
+                        <span data-i18n="form_email">邮箱地址</span><span class="required">*</span>
+                    </label>
+                    <input type="email" class="form-input" id="formEmail" name="email" required>
+                    <div class="form-error-text" id="emailError" data-i18n="form_invalid_email">请输入有效的邮箱地址</div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">
+                        <span data-i18n="form_product">产品名称</span>
+                    </label>
+                    <input type="text" class="form-input" id="formProduct" name="product" readonly>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">
+                        <span data-i18n="form_message">留言内容</span><span class="required">*</span>
+                    </label>
+                    <textarea class="form-input form-textarea" id="formMessage" name="message" required></textarea>
+                    <div class="form-error-text" id="messageError" data-i18n="form_required">此项为必填项</div>
+                </div>
+            </form>
+            <div class="form-success" id="formSuccess">
+                <div class="form-success-icon">
+                    <i class="fas fa-check"></i>
+                </div>
+                <div class="form-success-title" data-i18n="form_success_title">发送成功！</div>
+                <div class="form-success-text" data-i18n="form_success">我们会尽快与您联系。</div>
+            </div>
+            <div class="modal-footer" id="modalFooter">
+                <button type="button" class="btn-modal btn-modal-cancel" onclick="closeInquiryModal()" data-i18n="form_close">关闭</button>
+                <button type="button" class="btn-modal btn-modal-submit" id="submitBtn" onclick="submitInquiryForm()" data-i18n="form_submit">提交</button>
+            </div>
+        </div>
+    </div>
 
     <script>
         const translations = {
-            zh: { logo: "西恒电气", back_home: "返回首页", nav_products: "产品中心", nav_contact: "联系我们", breadcrumb_home: "首页", breadcrumb_products: "产品中心", product_title: "XTR-G低压软起动控制柜", product_subtitle: "一拖一/一拖二柜式软起动装置", product_desc_full: "XTR-G低压软起动控制柜是将软起动器、断路器、接触器、继电器等电气元件集成于一体的成套控制设备。支持一拖一或一拖二配置，可根据用户需求灵活定制。出厂前已完成全部调试，现场只需连接电源线和电机线即可投入使用，大大缩短了安装调试周期。可选配触摸屏人机界面，实现更直观的操作和监控。", btn_download: "下载产品资料", btn_inquiry: "技术咨询", section_features: "产品特点", feature1_title: "成套集成", feature1_desc: "软起动器、断路器、接触器一体化集成", feature2_title: "灵活配置", feature2_desc: "支持一拖一、一拖二等多种配置方式", feature3_title: "即装即用", feature3_desc: "出厂调试完成，现场快速投运", feature4_title: "触摸屏HMI", feature4_desc: "可选配触摸屏，操作更直观便捷", feature5_title: "完善保护", feature5_desc: "短路、过载、缺相等全面保护", feature6_title: "远程监控", feature6_desc: "支持上位机通讯，实现集中监控", section_specs: "技术规格", spec_group_basic: "基本参数", spec_model: "产品型号", spec_voltage: "额定电压", spec_power: "适配功率", spec_config: "配置方式", spec_config_value: "一拖一、一拖二可选", spec_ip: "防护等级", spec_group_control: "控制功能", spec_start_mode: "起动方式", spec_start_mode_value: "限流起动、斜坡起动、突跳起动、软停车", spec_control_mode: "控制模式", spec_control_mode_value: "就地控制、远程控制、自动控制", spec_hmi: "人机界面", spec_hmi_value: "可选配触摸屏（7寸/10寸）", spec_group_protection: "保护功能", spec_protection: "保护类型", spec_protection_value: "短路保护、过载保护、缺相保护、过压欠压保护、接地保护", spec_comm: "通讯接口", section_applications: "应用领域", app1: "供水泵站", app2: "污水处理", app3: "中央空调", app4: "建筑楼宇", app5: "矿山机械", app6: "电厂辅机", app7: "石油化工", app8: "皮带输送", footer_company: "西安西恒电气科技有限公司", footer_slogan: "专业电气传动解决方案提供商", contact_person: "联系人：同红涛", contact_phone: "电话：139 1179 7139", contact_wechat: "微信：thtlvp", footer_address: "地址：陕西省西安市" },
-            en: { logo: "XIHENG Electric", back_home: "Home", nav_products: "Products", nav_contact: "Contact", breadcrumb_home: "Home", breadcrumb_products: "Products", product_title: "XTR-G Low Voltage Soft Starter Control Cabinet", product_subtitle: "One-to-One/One-to-Two Cabinet Type Soft Starter", product_desc_full: "The XTR-G low voltage soft starter control cabinet integrates soft starter, circuit breaker, contactor, relay and other electrical components into one complete control device. Supports one-to-one or one-to-two configuration, can be customized according to user needs. All debugging is completed before leaving the factory, and only power and motor cables need to be connected on site.", btn_download: "Download Datasheet", btn_inquiry: "Technical Inquiry", section_features: "Key Features", feature1_title: "Complete Integration", feature1_desc: "Soft starter, circuit breaker, contactor integrated", feature2_title: "Flexible Configuration", feature2_desc: "Supports one-to-one, one-to-two configurations", feature3_title: "Ready to Use", feature3_desc: "Factory debugged, quick on-site deployment", feature4_title: "Touchscreen HMI", feature4_desc: "Optional touchscreen for intuitive operation", feature5_title: "Complete Protection", feature5_desc: "Short circuit, overload, phase loss protection", feature6_title: "Remote Monitoring", feature6_desc: "Supports host computer communication", section_specs: "Technical Specifications", spec_group_basic: "Basic Parameters", spec_model: "Model", spec_voltage: "Rated Voltage", spec_power: "Power Range", spec_config: "Configuration", spec_config_value: "One-to-one, one-to-two optional", spec_ip: "IP Rating", spec_group_control: "Control Functions", spec_start_mode: "Start Mode", spec_start_mode_value: "Current limit, ramp, kick, soft stop", spec_control_mode: "Control Mode", spec_control_mode_value: "Local, remote, automatic control", spec_hmi: "HMI", spec_hmi_value: "Optional touchscreen (7\"/10\")", spec_group_protection: "Protection Functions", spec_protection: "Protection Type", spec_protection_value: "Short circuit, overload, phase loss, over/under voltage, ground protection", spec_comm: "Communication Interface", section_applications: "Applications", app1: "Water Pumping Station", app2: "Wastewater Treatment", app3: "Central Air Conditioning", app4: "Buildings", app5: "Mining Machinery", app6: "Power Plant Auxiliary", app7: "Petrochemical", app8: "Belt Conveyor", footer_company: "Xi'an Xiheng Electric Technology Co., Ltd.", footer_slogan: "Professional Electrical Drive Solution Provider", contact_person: "Contact: Frank Tong", contact_phone: "Tel: 139 1179 7139", contact_wechat: "WeChat: thtlvp", footer_address: "Address: Xi'an, Shaanxi Province" },
-            ar: { logo: "شيهنغ للكهرباء", back_home: "الرئيسية", nav_products: "المنتجات", nav_contact: "اتصل بنا", breadcrumb_home: "الرئيسية", breadcrumb_products: "المنتجات", product_title: "خزانة التحكم بمفتاح التشغيل الناعم منخفض الجهد XTR-G", product_subtitle: "واحد لواحد/واحد لاثنين", product_desc_full: "خزانة التحكم بمفتاح التشغيل الناعم منخفض الجهد XTR-G تدمج مفتاح التشغيل الناعم وقاطع الدائرة والملامس والمحولات في جهاز تحكم كامل واحد.", btn_download: "تحميل البيانات", btn_inquiry: "استفسار فني", section_features: "المميزات الرئيسية", feature1_title: "تكامل كامل", feature1_desc: "مكونات متكاملة بالكامل", feature2_title: "تكوين مرن", feature2_desc: "يدعم تكوينات مختلفة", feature3_title: "جاهز للاستخدام", feature3_desc: "تم تصحيحه في المصنع", feature4_title: "شاشة لمس HMI", feature4_desc: "شاشة لمس اختيارية", feature5_title: "حماية كاملة", feature5_desc: "حماية شاملة", feature6_title: "مراقبة عن بعد", feature6_desc: "اتصال بالكمبيوتر المضيف", section_specs: "المواصفات الفنية", spec_group_basic: "المعلمات الأساسية", spec_model: "الموديل", spec_voltage: "الجهد المقنن", spec_power: "نطاق القدرة", spec_config: "التكوين", spec_config_value: "واحد لواحد، واحد لاثنين", spec_ip: "درجة الحماية", spec_group_control: "وظائف التحكم", spec_start_mode: "وضع البدء", spec_start_mode_value: "تحديد التيار، المنحدر، القفزة، التوقف الناعم", spec_control_mode: "وضع التحكم", spec_control_mode_value: "تحكم محلي، عن بعد، تلقائي", spec_hmi: "واجهة الإنسان والآلة", spec_hmi_value: "شاشة لمس اختيارية", spec_group_protection: "وظائف الحماية", spec_protection: "نوع الحماية", spec_protection_value: "حماية شاملة", spec_comm: "واجهة الاتصال", section_applications: "التطبيقات", app1: "محطات ضخ المياه", app2: "معالجة مياه الصرف", app3: "تكييف الهواء المركزي", app4: "المباني", app5: "آلات التعدين", app6: "المعدات المساعدة", app7: "البتروكيميائيات", app8: "سيور النقل", footer_company: "شركة شيان شيهنغ للكهرباء والتكنولوجيا المحدودة", footer_slogan: "مزود حلول أنظمة القيادة الكهربائية المحترف", contact_person: "جهة الاتصال: فرانك تونغ", contact_phone: "الهاتف: 139 1179 7139", contact_wechat: "وي شات: thtlvp", footer_address: "العنوان: شيان، مقاطعة شنشي" },
-            ru: { logo: "Сихэн Электрик", back_home: "Главная", nav_products: "Продукция", nav_contact: "Контакты", breadcrumb_home: "Главная", breadcrumb_products: "Продукция", product_title: "Шкаф управления плавным пуском XTR-G", product_subtitle: "Один к одному / один к двум", product_desc_full: "Шкаф управления XTR-G объединяет устройство плавного пуска, автоматический выключатель, контактор и другие компоненты в одном комплектном устройстве управления.", btn_download: "Скачать документацию", btn_inquiry: "Техническая консультация", section_features: "Основные особенности", feature1_title: "Полная интеграция", feature1_desc: "Все компоненты интегрированы", feature2_title: "Гибкая конфигурация", feature2_desc: "Различные варианты конфигурации", feature3_title: "Готов к использованию", feature3_desc: "Заводская настройка выполнена", feature4_title: "Сенсорный HMI", feature4_desc: "Опциональный сенсорный экран", feature5_title: "Полная защита", feature5_desc: "Комплексная защита", feature6_title: "Удаленный мониторинг", feature6_desc: "Связь с верхним уровнем", section_specs: "Технические характеристики", spec_group_basic: "Основные параметры", spec_model: "Модель", spec_voltage: "Номинальное напряжение", spec_power: "Диапазон мощности", spec_config: "Конфигурация", spec_config_value: "Один к одному, один к двум", spec_ip: "Степень защиты", spec_group_control: "Функции управления", spec_start_mode: "Режим пуска", spec_start_mode_value: "Ограничение тока, рампа, импульс, плавная остановка", spec_control_mode: "Режим управления", spec_control_mode_value: "Местное, дистанционное, автоматическое", spec_hmi: "Интерфейс HMI", spec_hmi_value: "Опциональный сенсорный экран", spec_group_protection: "Функции защиты", spec_protection: "Тип защиты", spec_protection_value: "Комплексная защита", spec_comm: "Интерфейс связи", section_applications: "Области применения", app1: "Насосные станции", app2: "Очистка сточных вод", app3: "Центральное кондиционирование", app4: "Здания", app5: "Горное оборудование", app6: "Вспомогательное оборудование", app7: "Нефтехимия", app8: "Ленточные конвейеры", footer_company: "Сианьская компания электротехнологий «Сихэн»", footer_slogan: "Профессиональный поставщик решений для электроприводов", contact_person: "Контакт: Франк Тонг", contact_phone: "Тел: 139 1179 7139", contact_wechat: "WeChat: thtlvp", footer_address: "Адрес: г. Сиань, провинция Шэньси" },
-            uz: { logo: "Xiheng Elektr", back_home: "Bosh sahifa", nav_products: "Mahsulotlar", nav_contact: "Aloqa", breadcrumb_home: "Bosh sahifa", breadcrumb_products: "Mahsulotlar", product_title: "XTR-G past kuchlanishli yumshoq ishga tushirish boshqaruv shkafi", product_subtitle: "Birma-bir / birma-ikkita", product_desc_full: "XTR-G boshqaruv shkafi yumshoq ishga tushirgich, avtomatik uzgich, kontaktor va boshqa komponentlarni bitta qurilmada birlashtiradi.", btn_download: "Hujjatni yuklab olish", btn_inquiry: "Texnik so'rov", section_features: "Asosiy xususiyatlar", feature1_title: "To'liq integratsiya", feature1_desc: "Barcha komponentlar integratsiyalashgan", feature2_title: "Moslashuvchan konfiguratsiya", feature2_desc: "Turli konfiguratsiya variantlari", feature3_title: "Foydalanishga tayyor", feature3_desc: "Zavod sozlamasi tugallangan", feature4_title: "Sensorli HMI", feature4_desc: "Ixtiyoriy sensorli ekran", feature5_title: "To'liq himoya", feature5_desc: "Keng qamrovli himoya", feature6_title: "Masofaviy kuzatuv", feature6_desc: "Yuqori daraja bilan aloqa", section_specs: "Texnik xususiyatlar", spec_group_basic: "Asosiy parametrlar", spec_model: "Model", spec_voltage: "Nominal kuchlanish", spec_power: "Quvvat diapazoni", spec_config: "Konfiguratsiya", spec_config_value: "Birma-bir, birma-ikkita", spec_ip: "Himoya darajasi", spec_group_control: "Boshqaruv funktsiyalari", spec_start_mode: "Ishga tushirish rejimi", spec_start_mode_value: "Oqim cheklash, rampa, tebranish, yumshoq to'xtash", spec_control_mode: "Boshqaruv rejimi", spec_control_mode_value: "Mahalliy, masofaviy, avtomatik", spec_hmi: "HMI interfeysi", spec_hmi_value: "Ixtiyoriy sensorli ekran", spec_group_protection: "Himoya funktsiyalari", spec_protection: "Himoya turi", spec_protection_value: "Keng qamrovli himoya", spec_comm: "Aloqa interfeysi", section_applications: "Qo'llash sohalari", app1: "Nasos stantsiyalari", app2: "Oqava suvlarni tozalash", app3: "Markaziy konditsioner", app4: "Binolar", app5: "Kon jihozlari", app6: "Yordamchi uskunalar", app7: "Neftehim", app8: "Lenta konveyerlar", footer_company: "Xi'an Xiheng Elektr Texnologiyalari Kompaniyasi", footer_slogan: "Professional elektr yuritma yechimlari provayderi", contact_person: "Aloqa: Frank Tong", contact_phone: "Tel: 139 1179 7139", contact_wechat: "WeChat: thtlvp", footer_address: "Manzil: Xi'an, Shaanxi viloyati" }
+            zh: {
+                logo: "西恒电气", back_home: "返回首页", nav_products: "产品中心", nav_contact: "联系我们",
+                breadcrumb_home: "首页", breadcrumb_products: "产品中心",
+                product_title: "XTR-G低压软起动控制柜", product_subtitle: "一拖一/一拖二柜式软起动装置",
+                product_desc_full: "XTR-G低压软起动控制柜是将软起动器、断路器、接触器、继电器等电气元件集成于一体的成套控制设备。支持一拖一或一拖二配置，可根据用户需求灵活定制。出厂前已完成全部调试，现场只需连接电源线和电机线即可投入使用，大大缩短了安装调试周期。可选配触摸屏人机界面，实现更直观的操作和监控。",
+                btn_download: "下载产品资料", btn_inquiry: "技术咨询",
+                section_features: "产品特点",
+                feature1_title: "成套集成", feature1_desc: "软起动器、断路器、接触器一体化集成",
+                feature2_title: "灵活配置", feature2_desc: "支持一拖一、一拖二等多种配置方式",
+                feature3_title: "即装即用", feature3_desc: "出厂调试完成，现场快速投运",
+                feature4_title: "触摸屏HMI", feature4_desc: "可选配触摸屏，操作更直观便捷",
+                feature5_title: "完善保护", feature5_desc: "短路、过载、缺相等全面保护",
+                feature6_title: "远程监控", feature6_desc: "支持上位机通讯，实现集中监控",
+                section_specs: "技术规格",
+                spec_group_basic: "基本参数", spec_model: "产品型号", spec_voltage: "额定电压",
+                spec_power: "适配功率", spec_config: "配置方式", spec_config_value: "一拖一、一拖二可选",
+                spec_ip: "防护等级", spec_group_control: "控制功能",
+                spec_start_mode: "起动方式", spec_start_mode_value: "限流起动、斜坡起动、突跳起动、软停车",
+                spec_control_mode: "控制模式", spec_control_mode_value: "就地控制、远程控制、自动控制",
+                spec_hmi: "人机界面", spec_hmi_value: "可选配触摸屏（7寸/10寸）",
+                spec_group_protection: "保护功能", spec_protection: "保护类型",
+                spec_protection_value: "短路保护、过载保护、缺相保护、过压欠压保护、接地保护",
+                spec_comm: "通讯接口",
+                section_applications: "应用领域",
+                app1: "供水泵站", app2: "污水处理", app3: "中央空调", app4: "建筑楼宇",
+                app5: "矿山机械", app6: "电厂辅机", app7: "石油化工", app8: "皮带输送",
+                footer_company: "西安西恒电气科技有限公司", footer_slogan: "专业电气传动解决方案提供商",
+                contact_person: "联系人：同红涛", contact_phone: "电话：139 1179 7139",
+                contact_wechat: "微信：thtlvp", footer_address: "地址：陕西省西安市",
+                share_title: "分享到", btn_inquiry_product: "询价此产品",
+                form_title: "发送询价", form_name: "姓名", form_email: "邮箱地址",
+                form_product: "产品名称", form_message: "留言内容", form_submit: "提交",
+                form_sending: "发送中...", form_success_title: "发送成功！",
+                form_success: "我们会尽快与您联系。", form_close: "关闭",
+                form_required: "此项为必填项", form_invalid_email: "请输入有效的邮箱地址"
+            },
+            en: {
+                logo: "XIHENG Electric", back_home: "Home", nav_products: "Products", nav_contact: "Contact",
+                breadcrumb_home: "Home", breadcrumb_products: "Products",
+                product_title: "XTR-G Low Voltage Soft Starter Control Cabinet",
+                product_subtitle: "One-to-One/One-to-Two Cabinet Type Soft Starter",
+                product_desc_full: "The XTR-G low voltage soft starter control cabinet integrates soft starter, circuit breaker, contactor, relay and other electrical components into one complete control device. Supports one-to-one or one-to-two configuration.",
+                btn_download: "Download Datasheet", btn_inquiry: "Technical Inquiry",
+                section_features: "Key Features",
+                feature1_title: "Complete Integration", feature1_desc: "Soft starter, circuit breaker, contactor integrated",
+                feature2_title: "Flexible Configuration", feature2_desc: "Supports one-to-one, one-to-two configurations",
+                feature3_title: "Ready to Use", feature3_desc: "Factory debugged, quick on-site deployment",
+                feature4_title: "Touchscreen HMI", feature4_desc: "Optional touchscreen for intuitive operation",
+                feature5_title: "Complete Protection", feature5_desc: "Short circuit, overload, phase loss protection",
+                feature6_title: "Remote Monitoring", feature6_desc: "Supports host computer communication",
+                section_specs: "Technical Specifications",
+                spec_group_basic: "Basic Parameters", spec_model: "Model", spec_voltage: "Rated Voltage",
+                spec_power: "Power Range", spec_config: "Configuration", spec_config_value: "One-to-one, one-to-two optional",
+                spec_ip: "IP Rating", spec_group_control: "Control Functions",
+                spec_start_mode: "Start Mode", spec_start_mode_value: "Current limit, ramp, kick, soft stop",
+                spec_control_mode: "Control Mode", spec_control_mode_value: "Local, remote, automatic control",
+                spec_hmi: "HMI", spec_hmi_value: "Optional touchscreen (7\"/10\")",
+                spec_group_protection: "Protection Functions", spec_protection: "Protection Type",
+                spec_protection_value: "Short circuit, overload, phase loss, over/under voltage, ground protection",
+                spec_comm: "Communication Interface",
+                section_applications: "Applications",
+                app1: "Water Pumping Station", app2: "Wastewater Treatment", app3: "Central Air Conditioning",
+                app4: "Buildings", app5: "Mining Machinery", app6: "Power Plant Auxiliary",
+                app7: "Petrochemical", app8: "Belt Conveyor",
+                footer_company: "Xi'an Xiheng Electric Technology Co., Ltd.",
+                footer_slogan: "Professional Electrical Drive Solution Provider",
+                contact_person: "Contact: Frank Tong", contact_phone: "Tel: 139 1179 7139",
+                contact_wechat: "WeChat: thtlvp", footer_address: "Address: Xi'an, Shaanxi Province",
+                share_title: "Share to", btn_inquiry_product: "Inquiry This Product",
+                form_title: "Send Inquiry", form_name: "Name", form_email: "Email Address",
+                form_product: "Product Name", form_message: "Message", form_submit: "Submit",
+                form_sending: "Sending...", form_success_title: "Success!",
+                form_success: "We will contact you soon.", form_close: "Close",
+                form_required: "This field is required", form_invalid_email: "Please enter a valid email address"
+            },
+            ar: {
+                logo: "شيهنغ للكهرباء", back_home: "الرئيسية", nav_products: "المنتجات", nav_contact: "اتصل بنا",
+                breadcrumb_home: "الرئيسية", breadcrumb_products: "المنتجات",
+                product_title: "خزانة التحكم بمفتاح التشغيل الناعم منخفض الجهد XTR-G",
+                product_subtitle: "واحد لواحد/واحد لاثنين",
+                product_desc_full: "خزانة التحكم XTR-G تدمج مفتاح التشغيل الناعم وقاطع الدائرة والملامس والمحولات في جهاز تحكم كامل واحد.",
+                btn_download: "تحميل البيانات", btn_inquiry: "استفسار فني",
+                section_features: "المميزات الرئيسية",
+                feature1_title: "تكامل كامل", feature1_desc: "مكونات متكاملة بالكامل",
+                feature2_title: "تكوين مرن", feature2_desc: "يدعم تكوينات مختلفة",
+                feature3_title: "جاهز للاستخدام", feature3_desc: "تم تصحيحه في المصنع",
+                feature4_title: "شاشة لمس HMI", feature4_desc: "شاشة لمس اختيارية",
+                feature5_title: "حماية كاملة", feature5_desc: "حماية شاملة",
+                feature6_title: "مراقبة عن بعد", feature6_desc: "اتصال بالكمبيوتر المضيف",
+                section_specs: "المواصفات الفنية",
+                spec_group_basic: "المعلمات الأساسية", spec_model: "الموديل", spec_voltage: "الجهد المقنن",
+                spec_power: "نطاق القدرة", spec_config: "التكوين", spec_config_value: "واحد لواحد، واحد لاثنين",
+                spec_ip: "درجة الحماية", spec_group_control: "وظائف التحكم",
+                spec_start_mode: "وضع البدء", spec_start_mode_value: "تحديد التيار، المنحدر، القفزة، التوقف الناعم",
+                spec_control_mode: "وضع التحكم", spec_control_mode_value: "تحكم محلي، عن بعد، تلقائي",
+                spec_hmi: "واجهة الإنسان والآلة", spec_hmi_value: "شاشة لمس اختيارية",
+                spec_group_protection: "وظائف الحماية", spec_protection: "نوع الحماية",
+                spec_protection_value: "حماية شاملة", spec_comm: "واجهة الاتصال",
+                section_applications: "التطبيقات",
+                app1: "محطات ضخ المياه", app2: "معالجة مياه الصرف", app3: "تكييف الهواء المركزي",
+                app4: "المباني", app5: "آلات التعدين", app6: "المعدات المساعدة",
+                app7: "البتروكيميائيات", app8: "سيور النقل",
+                footer_company: "شركة شيان شيهنغ للكهرباء والتكنولوجيا المحدودة",
+                footer_slogan: "مزود حلول أنظمة القيادة الكهربائية المحترف",
+                contact_person: "جهة الاتصال: فرانك تونغ", contact_phone: "الهاتف: 139 1179 7139",
+                contact_wechat: "وي شات: thtlvp", footer_address: "العنوان: شيان، مقاطعة شنشي",
+                share_title: "مشاركة على", btn_inquiry_product: "استفسار عن هذا المنتج",
+                form_title: "إرسال استفسار", form_name: "الاسم", form_email: "البريد الإلكتروني",
+                form_product: "اسم المنتج", form_message: "الرسالة", form_submit: "إرسال",
+                form_sending: "جاري الإرسال...", form_success_title: "تم الإرسال بنجاح!",
+                form_success: "سنتواصل معك قريباً.", form_close: "إغلاق",
+                form_required: "هذا الحقل مطلوب", form_invalid_email: "الرجاء إدخال بريد إلكتروني صحيح"
+            },
+            ru: {
+                logo: "Сихэн Электрик", back_home: "Главная", nav_products: "Продукция", nav_contact: "Контакты",
+                breadcrumb_home: "Главная", breadcrumb_products: "Продукция",
+                product_title: "Шкаф управления плавным пуском XTR-G",
+                product_subtitle: "Один к одному / один к двум",
+                product_desc_full: "Шкаф управления XTR-G объединяет устройство плавного пуска, автоматический выключатель, контактор и другие компоненты в одном комплектном устройстве.",
+                btn_download: "Скачать документацию", btn_inquiry: "Техническая консультация",
+                section_features: "Основные особенности",
+                feature1_title: "Полная интеграция", feature1_desc: "Все компоненты интегрированы",
+                feature2_title: "Гибкая конфигурация", feature2_desc: "Различные варианты конфигурации",
+                feature3_title: "Готов к использованию", feature3_desc: "Заводская настройка выполнена",
+                feature4_title: "Сенсорный HMI", feature4_desc: "Опциональный сенсорный экран",
+                feature5_title: "Полная защита", feature5_desc: "Комплексная защита",
+                feature6_title: "Удаленный мониторинг", feature6_desc: "Связь с верхним уровнем",
+                section_specs: "Технические характеристики",
+                spec_group_basic: "Основные параметры", spec_model: "Модель", spec_voltage: "Номинальное напряжение",
+                spec_power: "Диапазон мощности", spec_config: "Конфигурация", spec_config_value: "Один к одному, один к двум",
+                spec_ip: "Степень защиты", spec_group_control: "Функции управления",
+                spec_start_mode: "Режим пуска", spec_start_mode_value: "Ограничение тока, рампа, импульс, плавная остановка",
+                spec_control_mode: "Режим управления", spec_control_mode_value: "Местное, дистанционное, автоматическое",
+                spec_hmi: "Интерфейс HMI", spec_hmi_value: "Опциональный сенсорный экран",
+                spec_group_protection: "Функции защиты", spec_protection: "Тип защиты",
+                spec_protection_value: "Комплексная защита", spec_comm: "Интерфейс связи",
+                section_applications: "Области применения",
+                app1: "Насосные станции", app2: "Очистка сточных вод", app3: "Центральное кондиционирование",
+                app4: "Здания", app5: "Горное оборудование", app6: "Вспомогательное оборудование",
+                app7: "Нефтехимия", app8: "Ленточные конвейеры",
+                footer_company: "Сианьская компания электротехнологий «Сихэн»",
+                footer_slogan: "Профессиональный поставщик решений для электроприводов",
+                contact_person: "Контакт: Франк Тонг", contact_phone: "Тел: 139 1179 7139",
+                contact_wechat: "WeChat: thtlvp", footer_address: "Адрес: г. Сиань, провинция Шэньси",
+                share_title: "Поделиться", btn_inquiry_product: "Запросить этот продукт",
+                form_title: "Отправить запрос", form_name: "Имя", form_email: "Email",
+                form_product: "Название продукта", form_message: "Сообщение", form_submit: "Отправить",
+                form_sending: "Отправка...", form_success_title: "Успешно отправлено!",
+                form_success: "Мы свяжемся с вами в ближайшее время.", form_close: "Закрыть",
+                form_required: "Это поле обязательно", form_invalid_email: "Введите корректный email"
+            },
+            uz: {
+                logo: "Xiheng Elektr", back_home: "Bosh sahifa", nav_products: "Mahsulotlar", nav_contact: "Aloqa",
+                breadcrumb_home: "Bosh sahifa", breadcrumb_products: "Mahsulotlar",
+                product_title: "XTR-G past kuchlanishli yumshoq ishga tushirish boshqaruv shkafi",
+                product_subtitle: "Birma-bir / birma-ikkita",
+                product_desc_full: "XTR-G boshqaruv shkafi yumshoq ishga tushirgich, avtomatik uzgich, kontaktor va boshqa komponentlarni bitta qurilmada birlashtiradi.",
+                btn_download: "Hujjatni yuklab olish", btn_inquiry: "Texnik so'rov",
+                section_features: "Asosiy xususiyatlar",
+                feature1_title: "To'liq integratsiya", feature1_desc: "Barcha komponentlar integratsiyalashgan",
+                feature2_title: "Moslashuvchan konfiguratsiya", feature2_desc: "Turli konfiguratsiya variantlari",
+                feature3_title: "Foydalanishga tayyor", feature3_desc: "Zavod sozlamasi tugallangan",
+                feature4_title: "Sensorli HMI", feature4_desc: "Ixtiyoriy sensorli ekran",
+                feature5_title: "To'liq himoya", feature5_desc: "Keng qamrovli himoya",
+                feature6_title: "Masofaviy kuzatuv", feature6_desc: "Yuqori daraja bilan aloqa",
+                section_specs: "Texnik xususiyatlar",
+                spec_group_basic: "Asosiy parametrlar", spec_model: "Model", spec_voltage: "Nominal kuchlanish",
+                spec_power: "Quvvat diapazoni", spec_config: "Konfiguratsiya", spec_config_value: "Birma-bir, birma-ikkita",
+                spec_ip: "Himoya darajasi", spec_group_control: "Boshqaruv funktsiyalari",
+                spec_start_mode: "Ishga tushirish rejimi", spec_start_mode_value: "Oqim cheklash, rampa, tebranish, yumshoq to'xtash",
+                spec_control_mode: "Boshqaruv rejimi", spec_control_mode_value: "Mahalliy, masofaviy, avtomatik",
+                spec_hmi: "HMI interfeysi", spec_hmi_value: "Ixtiyoriy sensorli ekran",
+                spec_group_protection: "Himoya funktsiyalari", spec_protection: "Himoya turi",
+                spec_protection_value: "Keng qamrovli himoya", spec_comm: "Aloqa interfeysi",
+                section_applications: "Qo'llash sohalari",
+                app1: "Nasos stantsiyalari", app2: "Oqava suvlarni tozalash", app3: "Markaziy konditsioner",
+                app4: "Binolar", app5: "Kon jihozlari", app6: "Yordamchi uskunalar",
+                app7: "Neftehim", app8: "Lenta konveyerlar",
+                footer_company: "Xi'an Xiheng Elektr Texnologiyalari Kompaniyasi",
+                footer_slogan: "Professional elektr yuritma yechimlari provayderi",
+                contact_person: "Aloqa: Frank Tong", contact_phone: "Tel: 139 1179 7139",
+                contact_wechat: "WeChat: thtlvp", footer_address: "Manzil: Xi'an, Shaanxi viloyati",
+                share_title: "Ulashish", btn_inquiry_product: "Bu mahsulotni so'rash",
+                form_title: "So'rov yuborish", form_name: "Ism", form_email: "Email manzili",
+                form_product: "Mahsulot nomi", form_message: "Xabar", form_submit: "Yuborish",
+                form_sending: "Yuborilmoqda...", form_success_title: "Muvaffaqiyatli yuborildi!",
+                form_success: "Tez orada siz bilan bog'lanamiz.", form_close: "Yopish",
+                form_required: "Bu maydon to'ldirilishi shart", form_invalid_email: "To'g'ri email manzilini kiriting"
+            }
         };
-        const langConfig = { zh: { flag: '🇨🇳', name: '中文', dir: 'ltr' }, en: { flag: '🇬🇧', name: 'English', dir: 'ltr' }, ar: { flag: '🇸🇦', name: 'العربية', dir: 'rtl' }, ru: { flag: '🇷🇺', name: 'Русский', dir: 'ltr' }, uz: { flag: '🇺🇿', name: "O'zbek", dir: 'ltr' } };
-        const langSelector = document.getElementById('langSelector'); const langBtn = document.getElementById('langBtn'); const langDropdown = document.getElementById('langDropdown'); const currentFlag = document.getElementById('currentFlag'); const currentLangName = document.getElementById('currentLangName');
+
+        const langConfig = {
+            zh: { flag: '🇨🇳', name: '中文', dir: 'ltr' },
+            en: { flag: '🇬🇧', name: 'English', dir: 'ltr' },
+            ar: { flag: '🇸🇦', name: 'العربية', dir: 'rtl' },
+            ru: { flag: '🇷🇺', name: 'Русский', dir: 'ltr' },
+            uz: { flag: '🇺🇿', name: "O'zbek", dir: 'ltr' }
+        };
+
+        const langSelector = document.getElementById('langSelector');
+        const langBtn = document.getElementById('langBtn');
+        const currentFlag = document.getElementById('currentFlag');
+        const currentLangName = document.getElementById('currentLangName');
         let currentLang = localStorage.getItem('preferredLang') || 'zh';
-        function setLanguage(lang) { currentLang = lang; localStorage.setItem('preferredLang', lang); document.documentElement.dir = langConfig[lang].dir; document.documentElement.lang = lang; currentFlag.textContent = langConfig[lang].flag; currentLangName.textContent = langConfig[lang].name; document.querySelectorAll('[data-i18n]').forEach(el => { const key = el.getAttribute('data-i18n'); if (translations[lang] && translations[lang][key]) { el.textContent = translations[lang][key]; } }); document.querySelectorAll('.lang-option').forEach(option => { option.classList.toggle('active', option.dataset.lang === lang); }); document.title = translations[lang].product_title + ' - ' + translations[lang].footer_company; }
+
+        function setLanguage(lang) {
+            currentLang = lang;
+            localStorage.setItem('preferredLang', lang);
+            document.documentElement.dir = langConfig[lang].dir;
+            document.documentElement.lang = lang;
+            currentFlag.textContent = langConfig[lang].flag;
+            currentLangName.textContent = langConfig[lang].name;
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[lang] && translations[lang][key]) {
+                    el.textContent = translations[lang][key];
+                }
+            });
+            document.querySelectorAll('.lang-option').forEach(option => {
+                option.classList.toggle('active', option.dataset.lang === lang);
+            });
+            document.title = translations[lang].product_title + ' - ' + translations[lang].footer_company;
+        }
+
         langBtn.addEventListener('click', (e) => { e.stopPropagation(); langSelector.classList.toggle('open'); });
-        document.querySelectorAll('.lang-option').forEach(option => { option.addEventListener('click', () => { setLanguage(option.dataset.lang); langSelector.classList.remove('open'); }); });
+        document.querySelectorAll('.lang-option').forEach(option => {
+            option.addEventListener('click', () => { setLanguage(option.dataset.lang); langSelector.classList.remove('open'); });
+        });
         document.addEventListener('click', () => { langSelector.classList.remove('open'); });
         setLanguage(currentLang);
-        const observerOptions = { root: null, rootMargin: '0px', threshold: 0.1 };
-        const revealObserver = new IntersectionObserver((entries) => { entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('visible'); } }); }, observerOptions);
+
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('visible'); } });
+        }, { root: null, rootMargin: '0px', threshold: 0.1 });
         document.querySelectorAll('.reveal').forEach(el => { revealObserver.observe(el); });
+
         const navbar = document.querySelector('.navbar');
-        function handleNavbarScroll() { if (window.scrollY > 50) { navbar.classList.add('scrolled'); } else { navbar.classList.remove('scrolled'); } }
-        window.addEventListener('scroll', handleNavbarScroll, { passive: true });
+        window.addEventListener('scroll', () => { navbar.classList.toggle('scrolled', window.scrollY > 50); }, { passive: true });
+
         const backToTop = document.getElementById('backToTop');
-        function handleBackToTopVisibility() { if (window.scrollY > window.innerHeight * 0.5) { backToTop.classList.add('visible'); } else { backToTop.classList.remove('visible'); } }
-        window.addEventListener('scroll', handleBackToTopVisibility, { passive: true });
+        window.addEventListener('scroll', () => { backToTop.classList.toggle('visible', window.scrollY > window.innerHeight * 0.5); }, { passive: true });
         backToTop.addEventListener('click', () => { window.scrollTo({ top: 0, behavior: 'smooth' }); });
-        handleNavbarScroll(); handleBackToTopVisibility();
+
+        // 分享功能
+        function getShareText() { return `${document.querySelector('.product-title').textContent} - ${document.querySelector('.product-subtitle').textContent}`; }
+        function getShareSubject() { return (translations[currentLang]?.share_subject_prefix || '推荐产品：') + document.querySelector('.product-title').textContent; }
+        function shareOnFacebook() { window.open(`https://www.facebook.com/share.php?u=${encodeURIComponent(window.location.href)}`, '_blank', 'width=600,height=400'); }
+        function shareOnTwitter() { window.open(`https://twitter.com/intent/tweet?url=${encodeURIComponent(window.location.href)}&text=${encodeURIComponent(getShareText())}`, '_blank', 'width=600,height=400'); }
+        function shareOnLinkedIn() { window.open(`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(window.location.href)}`, '_blank', 'width=600,height=400'); }
+        function shareOnWhatsApp() { window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(getShareText())}%20${encodeURIComponent(window.location.href)}`, '_blank'); }
+        function shareOnPinterest() { window.open(`https://pinterest.com/pin/create/button/?url=${encodeURIComponent(window.location.href)}&description=${encodeURIComponent(getShareText())}`, '_blank', 'width=600,height=400'); }
+        function shareViaEmail() { window.location.href = `mailto:?subject=${encodeURIComponent(getShareSubject())}&body=${encodeURIComponent(getShareText() + '\n\n' + window.location.href)}`; }
+
+        // 询价模态框
+        const inquiryModal = document.getElementById('inquiryModal');
+        const inquiryForm = document.getElementById('inquiryForm');
+        const formSuccess = document.getElementById('formSuccess');
+        const modalFooter = document.getElementById('modalFooter');
+        const submitBtn = document.getElementById('submitBtn');
+        const formProduct = document.getElementById('formProduct');
+
+        function openInquiryModal() {
+            const productName = document.querySelector('.product-title').textContent;
+            formProduct.value = productName;
+            inquiryForm.reset();
+            formProduct.value = productName;
+            inquiryForm.style.display = 'block';
+            formSuccess.classList.remove('visible');
+            modalFooter.style.display = 'flex';
+            submitBtn.disabled = false;
+            submitBtn.textContent = translations[currentLang]?.form_submit || '提交';
+            document.querySelectorAll('.form-input').forEach(input => input.classList.remove('error'));
+            document.querySelectorAll('.form-error-text').forEach(error => error.classList.remove('visible'));
+            inquiryModal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeInquiryModal() { inquiryModal.classList.remove('active'); document.body.style.overflow = ''; }
+        inquiryModal.addEventListener('click', (e) => { if (e.target === inquiryModal) closeInquiryModal(); });
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && inquiryModal.classList.contains('active')) closeInquiryModal(); });
+
+        function validateEmail(email) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email); }
+
+        async function submitInquiryForm() {
+            const name = document.getElementById('formName').value.trim();
+            const email = document.getElementById('formEmail').value.trim();
+            const product = document.getElementById('formProduct').value.trim();
+            const message = document.getElementById('formMessage').value.trim();
+            let isValid = true;
+
+            if (!name) { document.getElementById('formName').classList.add('error'); document.getElementById('nameError').classList.add('visible'); isValid = false; }
+            else { document.getElementById('formName').classList.remove('error'); document.getElementById('nameError').classList.remove('visible'); }
+
+            if (!email || !validateEmail(email)) { document.getElementById('formEmail').classList.add('error'); document.getElementById('emailError').classList.add('visible'); isValid = false; }
+            else { document.getElementById('formEmail').classList.remove('error'); document.getElementById('emailError').classList.remove('visible'); }
+
+            if (!message) { document.getElementById('formMessage').classList.add('error'); document.getElementById('messageError').classList.add('visible'); isValid = false; }
+            else { document.getElementById('formMessage').classList.remove('error'); document.getElementById('messageError').classList.remove('visible'); }
+
+            if (!isValid) return;
+
+            submitBtn.disabled = true;
+            submitBtn.textContent = translations[currentLang]?.form_sending || '发送中...';
+
+            try {
+                const response = await fetch('https://formspree.io/f/mojpkrpy', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                    body: JSON.stringify({ name, email, product, message })
+                });
+                if (response.ok) { inquiryForm.style.display = 'none'; modalFooter.style.display = 'none'; formSuccess.classList.add('visible'); }
+                else { throw new Error('Form submission failed'); }
+            } catch (error) {
+                console.error('Error:', error);
+                alert(translations[currentLang]?.form_error || '发送失败，请稍后重试。');
+                submitBtn.disabled = false;
+                submitBtn.textContent = translations[currentLang]?.form_submit || '提交';
+            }
+        }
     </script>
 </body>
 </html>

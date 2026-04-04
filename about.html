@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>关于我们 - 西安西恒电气科技有限公司</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #2563eb;
+            --primary-dark: #1d4ed8;
+            --text-dark: #1f2937;
+            --text-gray: #6b7280;
+            --bg-light: #f3f4f6;
+            --white: #ffffff;
+            --card-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            --card-shadow-hover: 0 12px 40px rgba(0, 0, 0, 0.15);
+            --radius: 16px;
+            --transition: all 0.3s ease;
+            --navbar-bg: rgba(255, 255, 255, 0.75);
+            --navbar-bg-scrolled: rgba(255, 255, 255, 0.95);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background: linear-gradient(135deg, #f0f4f8 0%, #e2e8f0 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        [dir="rtl"] {
+            direction: rtl;
+            text-align: right;
+        }
+
+        [dir="rtl"] .nav-links {
+            flex-direction: row-reverse;
+        }
+
+        [lang="ar"] {
+            font-family: 'Segoe UI', Tahoma, 'Arial', sans-serif;
+        }
+
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 70px;
+            background: var(--navbar-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 5%;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .navbar.scrolled {
+            background: var(--navbar-bg-scrolled);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo i {
+            font-size: 1.8rem;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--primary-color);
+        }
+
+        .lang-selector {
+            position: relative;
+            margin-left: 1rem;
+        }
+
+        .lang-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            background: var(--white);
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        .lang-dropdown {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            margin-top: 0.5rem;
+            background: var(--white);
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            box-shadow: var(--card-shadow);
+            display: none;
+            min-width: 120px;
+        }
+
+        .lang-dropdown.open {
+            display: block;
+        }
+
+        .lang-option {
+            padding: 0.75rem 1rem;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .lang-option:hover {
+            background: var(--bg-light);
+        }
+
+        .lang-option.active {
+            background: var(--primary-color);
+            color: var(--white);
+        }
+
+        .breadcrumb {
+            padding: 120px 5% 40px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .breadcrumb-nav {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+            color: var(--text-gray);
+        }
+
+        .breadcrumb-nav a {
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        .breadcrumb-nav a:hover {
+            text-decoration: underline;
+        }
+
+        .about-hero {
+            padding: 0 5% 60px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .about-hero-content {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 3rem;
+            box-shadow: var(--card-shadow);
+        }
+
+        .about-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 1.5rem;
+        }
+
+        .about-subtitle {
+            font-size: 1.1rem;
+            color: var(--text-gray);
+            line-height: 1.8;
+            margin-bottom: 2rem;
+        }
+
+        .company-info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .info-card {
+            background: var(--bg-light);
+            padding: 1.5rem;
+            border-radius: 12px;
+        }
+
+        .info-card h3 {
+            font-size: 1.1rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .info-card p {
+            color: var(--text-gray);
+            line-height: 1.8;
+        }
+
+        .info-card a {
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        .info-card a:hover {
+            text-decoration: underline;
+        }
+
+        .about-section {
+            padding: 60px 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-item {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: var(--radius);
+            box-shadow: var(--card-shadow);
+            transition: var(--transition);
+        }
+
+        .feature-item:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--card-shadow-hover);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-item h4 {
+            font-size: 1.2rem;
+            color: var(--text-dark);
+            margin-bottom: 0.75rem;
+        }
+
+        .feature-item p {
+            color: var(--text-gray);
+            line-height: 1.7;
+        }
+
+        .history-section {
+            background: var(--white);
+            padding: 60px 5%;
+        }
+
+        .history-content {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .history-timeline {
+            position: relative;
+            padding-left: 2rem;
+        }
+
+        .history-timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: var(--primary-color);
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-bottom: 2rem;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -2rem;
+            top: 0.5rem;
+            width: 12px;
+            height: 12px;
+            background: var(--primary-color);
+            border-radius: 50%;
+            transform: translateX(-4.5px);
+        }
+
+        .timeline-year {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-text {
+            color: var(--text-gray);
+            line-height: 1.7;
+        }
+
+        .contact-section {
+            padding: 60px 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .contact-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: var(--radius);
+            box-shadow: var(--card-shadow);
+            text-align: center;
+        }
+
+        .contact-card i {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .contact-card h4 {
+            font-size: 1.1rem;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-card p {
+            color: var(--text-gray);
+        }
+
+        .footer {
+            background: var(--text-dark);
+            color: var(--white);
+            padding: 3rem 5%;
+            text-align: center;
+        }
+
+        .footer-company {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-slogan {
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-contact {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: var(--primary-color);
+            color: var(--white);
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+            z-index: 999;
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            background: var(--primary-dark);
+            transform: translateY(-3px);
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 0 1rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .about-title {
+                font-size: 1.8rem;
+            }
+
+            .company-info-grid,
+            .features-grid,
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* 滚动显示动画 */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <a href="index.html" class="logo">
+            <i class="fas fa-bolt"></i>
+            <span data-i18n="logo">西恒电气</span>
+        </a>
+        <div class="nav-links">
+            <a href="index.html" data-i18n="nav_products">产品中心</a>
+            <a href="about.html" class="active" data-i18n="nav_about">关于我们</a>
+            <a href="index.html#contact" data-i18n="nav_contact">联系我们</a>
+        </div>
+        <div class="lang-selector" id="langSelector">
+            <button class="lang-btn" id="langBtn">
+                <span id="currentFlag">🇨🇳</span>
+                <span id="currentLangName">中文</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="lang-dropdown" id="langDropdown">
+                <div class="lang-option active" data-lang="zh">🇨🇳 中文</div>
+                <div class="lang-option" data-lang="en">🇬🇧 English</div>
+                <div class="lang-option" data-lang="ar">🇸🇦 العربية</div>
+                <div class="lang-option" data-lang="ru">🇷🇺 Русский</div>
+                <div class="lang-option" data-lang="uz">🇺🇿 O'zbek</div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="breadcrumb">
+        <nav class="breadcrumb-nav">
+            <a href="index.html" data-i18n="breadcrumb_home">首页</a>
+            <i class="fas fa-chevron-right"></i>
+            <span data-i18n="nav_about">关于我们</span>
+        </nav>
+    </div>
+
+    <section class="about-hero">
+        <div class="about-hero-content reveal">
+            <h1 class="about-title" data-i18n="about_title">公司简介</h1>
+            <p class="about-subtitle" data-i18n="about_subtitle">
+                西安西恒电气科技有限公司位于陕西省西安市，是一家专业从事工业电气传动自动化控制设备研发、制造的高新技术企业。公司致力于为客户提供可靠、高效的电气传动解决方案。
+            </p>
+
+            <div class="company-info-grid">
+                <div class="info-card">
+                    <h3><i class="fas fa-map-marker-alt"></i> <span data-i18n="info_address">公司地址</span></h3>
+                    <p data-i18n="company_address">陕西省西安市高新区科技路190号</p>
+                </div>
+                <div class="info-card">
+                    <h3><i class="fas fa-phone"></i> <span data-i18n="info_phone">联系电话</span></h3>
+                    <p>139 1179 7139</p>
+                </div>
+                <div class="info-card">
+                    <h3><i class="fas fa-envelope"></i> <span data-i18n="info_email">电子邮箱</span></h3>
+                    <p><a href="mailto:hollychina58@gmail.com">hollychina58@gmail.com</a></p>
+                </div>
+                <div class="info-card">
+                    <h3><i class="fas fa-globe"></i> <span data-i18n="info_website">公司网站</span></h3>
+                    <p>-</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="about-section">
+        <h2 class="section-title" data-i18n="section_values">核心价值观</h2>
+        <div class="features-grid">
+            <div class="feature-item reveal">
+                <div class="feature-icon">🎯</div>
+                <h4 data-i18n="value1_title">诚信经营</h4>
+                <p data-i18n="value1_desc">始终坚持诚信为本的经营理念，与客户建立长期稳定的合作关系</p>
+            </div>
+            <div class="feature-item reveal">
+                <div class="feature-icon">💡</div>
+                <h4 data-i18n="value2_title">创新驱动</h4>
+                <p data-i18n="value2_desc">持续投入研发，推动技术创新，为客户提供先进的产品和解决方案</p>
+            </div>
+            <div class="feature-item reveal">
+                <div class="feature-icon">🤝</div>
+                <h4 data-i18n="value3_title">客户至上</h4>
+                <p data-i18n="value3_desc">以客户需求为导向，提供全方位的技术支持和服务保障</p>
+            </div>
+            <div class="feature-item reveal">
+                <div class="feature-icon">⚙️</div>
+                <h4 data-i18n="value4_title">质量第一</h4>
+                <p data-i18n="value4_desc">严格把控产品质量，确保每一台设备都达到最高标准</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="history-section">
+        <div class="history-content">
+            <h2 class="section-title" data-i18n="section_history">发展历程</h2>
+            <div class="history-timeline">
+                <div class="timeline-item reveal">
+                    <div class="timeline-year" data-i18n="history1_year">公司成立</div>
+                    <div class="timeline-text" data-i18n="history1_text">西安西恒电气科技有限公司正式成立，专注于工业电气传动控制领域</div>
+                </div>
+                <div class="timeline-item reveal">
+                    <div class="timeline-year" data-i18n="history2_year">产品研发</div>
+                    <div class="timeline-text" data-i18n="history2_text">成功研发XTR系列软起动器，获得多项专利技术</div>
+                </div>
+                <div class="timeline-item reveal">
+                    <div class="timeline-year" data-i18n="history3_year">市场拓展</div>
+                    <div class="timeline-text" data-i18n="history3_text">产品广泛应用于电力、矿山、石化、冶金、水处理等行业</div>
+                </div>
+                <div class="timeline-item reveal">
+                    <div class="timeline-year" data-i18n="history4_year">持续创新</div>
+                    <div class="timeline-text" data-i18n="history4_text">不断推出高性能新产品，满足市场多样化需求</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact-section">
+        <h2 class="section-title" data-i18n="section_contact">联系我们</h2>
+        <div class="contact-grid">
+            <div class="contact-card reveal">
+                <i class="fas fa-map-marker-alt"></i>
+                <h4 data-i18n="contact_address">公司地址</h4>
+                <p data-i18n="company_address_text">陕西省西安市高新区科技路190号</p>
+            </div>
+            <div class="contact-card reveal">
+                <i class="fas fa-phone-alt"></i>
+                <h4 data-i18n="contact_phone">联系电话</h4>
+                <p>139 1179 7139</p>
+            </div>
+            <div class="contact-card reveal">
+                <i class="fas fa-envelope"></i>
+                <h4 data-i18n="contact_email">电子邮箱</h4>
+                <p>hollychina58@gmail.com</p>
+            </div>
+            <div class="contact-card reveal">
+                <i class="fas fa-clock"></i>
+                <h4 data-i18n="contact_hours">工作时间</h4>
+                <p data-i18n="contact_hours_text">周一至周五 9:00-18:00</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-company" data-i18n="footer_company">西安西恒电气科技有限公司</div>
+        <div class="footer-slogan" data-i18n="footer_slogan">专业电气传动解决方案提供商</div>
+        <div class="footer-contact">
+            <span data-i18n="footer_contact">电话：139 1179 7139 | 邮箱：hollychina58@gmail.com</span>
+        </div>
+    </footer>
+
+    <button class="back-to-top" id="backToTop" title="回到顶部">↑</button>
+
+    <script>
+        // ==================== 多语言配置 ====================
+        const translations = {
+            zh: {
+                logo: "西恒电气",
+                nav_products: "产品中心",
+                nav_about: "关于我们",
+                nav_contact: "联系我们",
+                breadcrumb_home: "首页",
+                about_title: "公司简介",
+                about_subtitle: "西安西恒电气科技有限公司位于陕西省西安市，是一家专业从事工业电气传动自动化控制设备研发、制造的高新技术企业。公司致力于为客户提供可靠、高效的电气传动解决方案。",
+                info_address: "公司地址",
+                info_phone: "联系电话",
+                info_email: "电子邮箱",
+                info_website: "公司网站",
+                company_address: "陕西省西安市高新区科技路190号",
+                section_values: "核心价值观",
+                value1_title: "诚信经营",
+                value1_desc: "始终坚持诚信为本的经营理念，与客户建立长期稳定的合作关系",
+                value2_title: "创新驱动",
+                value2_desc: "持续投入研发，推动技术创新，为客户提供先进的产品和解决方案",
+                value3_title: "客户至上",
+                value3_desc: "以客户需求为导向，提供全方位的技术支持和服务保障",
+                value4_title: "质量第一",
+                value4_desc: "严格把控产品质量，确保每一台设备都达到最高标准",
+                section_history: "发展历程",
+                history1_year: "公司成立",
+                history1_text: "西安西恒电气科技有限公司正式成立，专注于工业电气传动控制领域",
+                history2_year: "产品研发",
+                history2_text: "成功研发XTR系列软起动器，获得多项专利技术",
+                history3_year: "市场拓展",
+                history3_text: "产品广泛应用于电力、矿山、石化、冶金、水处理等行业",
+                history4_year: "持续创新",
+                history4_text: "不断推出高性能新产品，满足市场多样化需求",
+                section_contact: "联系我们",
+                contact_address: "公司地址",
+                contact_phone: "联系电话",
+                contact_email: "电子邮箱",
+                contact_hours: "工作时间",
+                company_address_text: "陕西省西安市高新区科技路190号",
+                contact_hours_text: "周一至周五 9:00-18:00",
+                footer_company: "西安西恒电气科技有限公司",
+                footer_slogan: "专业电气传动解决方案提供商",
+                footer_contact: "电话：139 1179 7139 | 邮箱：hollychina58@gmail.com",
+                back_to_top: "回到顶部"
+            },
+            en: {
+                logo: "XIHENG Electric",
+                nav_products: "Products",
+                nav_about: "About Us",
+                nav_contact: "Contact",
+                breadcrumb_home: "Home",
+                about_title: "Company Profile",
+                about_subtitle: "Xi'an Xiheng Electrical Technology Co., Ltd. is a high-tech enterprise specializing in R&D and manufacturing of industrial electrical drive automation control equipment, located in Xi'an, Shaanxi Province.",
+                info_address: "Company Address",
+                info_phone: "Phone",
+                info_email: "Email",
+                info_website: "Website",
+                company_address: "No. 190, Keji Road, Hi-Tech Zone, Xi'an, Shaanxi Province",
+                section_values: "Core Values",
+                value1_title: "Integrity",
+                value1_desc: "Always adhering to integrity-based business philosophy, establishing long-term stable cooperative relationships with customers",
+                value2_title: "Innovation Driven",
+                value2_desc: "Continuously investing in R&D, promoting technological innovation, providing customers with advanced products and solutions",
+                value3_title: "Customer First",
+                value3_desc: "Customer demand-oriented, providing comprehensive technical support and service assurance",
+                value4_title: "Quality First",
+                value4_desc: "Strictly controlling product quality, ensuring every equipment meets the highest standards",
+                section_history: "Development History",
+                history1_year: "Company Founded",
+                history1_text: "Xi'an Xiheng Electrical Technology Co., Ltd. officially established, focusing on industrial electrical drive control field",
+                history2_year: "Product R&D",
+                history2_text: "Successfully developed XTR series soft starters, obtained multiple patents",
+                history3_year: "Market Expansion",
+                history3_text: "Products widely used in electric power, mining, petrochemical, metallurgy, water treatment and other industries",
+                history4_year: "Continuous Innovation",
+                history4_text: "Continuously launching high-performance new products to meet diverse market needs",
+                section_contact: "Contact Us",
+                contact_address: "Address",
+                contact_phone: "Phone",
+                contact_email: "Email",
+                contact_hours: "Business Hours",
+                company_address_text: "No. 190, Keji Road, Hi-Tech Zone, Xi'an, Shaanxi Province",
+                contact_hours_text: "Monday to Friday 9:00-18:00",
+                footer_company: "Xi'an Xiheng Electric Technology Co., Ltd.",
+                footer_slogan: "Professional Electrical Drive Solution Provider",
+                footer_contact: "Tel: 139 1179 7139 | Email: hollychina58@gmail.com",
+                back_to_top: "Back to Top"
+            },
+            ar: {
+                logo: "شيهنغ للكهرباء",
+                nav_products: "المنتجات",
+                nav_about: "من نحن",
+                nav_contact: "اتصل بنا",
+                breadcrumb_home: "الرئيسية",
+                about_title: "نبذة عن الشركة",
+                about_subtitle: "شركة شيان شيهنغ للكهرباء والتكنولوجيا المحدودة هي مؤسسة عالية التقنية متخصصة في البحث والتطوير وتصنيع معدات التحكم في الأتمتة الكهربائية الصناعية، تقع في مدينة شيان، مقاطعة شنشي.",
+                info_address: "عنوان الشركة",
+                info_phone: "الهاتف",
+                info_email: "البريد الإلكتروني",
+                info_website: "الموقع الإلكتروني",
+                company_address: "رقم 190، طريق كيجي، منطقة هاي تيك، شيان، مقاطعة شنشي",
+                section_values: "القيم الأساسية",
+                value1_title: "النزاهة",
+                value1_desc: "الالتزام الثابت بفلسفة العمل القائمة على النزاهة،、建立 علاقات تعاون مستقرة طويلة الأمد مع العملاء",
+                value2_title: "الابتكار",
+                value2_desc: "الاستثمار المستمر في البحث والتطوير، تعزيز الابتكار التكنولوجي، وتزويد العملاء بمنتجات وحلول متقدمة",
+                value3_title: "العميل أولاً",
+                value3_desc: "التوجه نحو احتياجات العملاء، وتوفير الدعم الفني الشامل وضمان الخدمة",
+                value4_title: "الجودة أولاً",
+                value4_desc: "الرقابة الصارمة على جودة المنتجات، وضمان وصول كل جهاز إلى أعلى المعايير",
+                section_history: "تاريخ التطور",
+                history1_year: "تأسيس الشركة",
+                history1_text: "تأسيس شركة شيان شيهنغ للكهرباء والتكنولوجيا المحدودة، والتركيز على مجال التحكم في القيادة الكهربائية الصناعية",
+                history2_year: "تطوير المنتجات",
+                history2_text: "تطوير ناجح لسلسلة XTR من مفاتيح التشغيل الناعمة، والحصول على براءات اختراع متعددة",
+                history3_year: "توسيع السوق",
+                history3_text: "استخدام المنتجات على نطاق واسع في صناعات الطاقة الكهربائية والتعدين والبتروكيميائيات والمعادن ومعالجة المياه",
+                history4_year: "الابتكار المستمر",
+                history4_text: "إطلاق مستمر لمنتجات جديدة عالية الأداء لتلبية احتياجات السوق المتنوعة",
+                section_contact: "اتصل بنا",
+                contact_address: "العنوان",
+                contact_phone: "الهاتف",
+                contact_email: "البريد الإلكتروني",
+                contact_hours: "ساعات العمل",
+                company_address_text: "رقم 190، طريق كيجي، منطقة هاي تيك، شيان",
+                contact_hours_text: "الإثنين إلى الجمعة 9:00-18:00",
+                footer_company: "شركة شيان شيهنغ للكهرباء والتكنولوجيا المحدودة",
+                footer_slogan: "مزود حلول أنظمة القيادة الكهربائية المحترف",
+                footer_contact: "الهاتف: 139 1179 7139 | البريد الإلكتروني: hollychina58@gmail.com",
+                back_to_top: "العودة للأعلى"
+            },
+            ru: {
+                logo: "Сихэн Электрик",
+                nav_products: "Продукция",
+                nav_about: "О нас",
+                nav_contact: "Контакты",
+                breadcrumb_home: "Главная",
+                about_title: "О компании",
+                about_subtitle: "Сианьская компания электротехнологий «Сихэн» - это высокотехнологичное предприятие, специализирующееся на разработке и производстве оборудования для промышленной электроавтоматики, расположенное в городе Сиань провинции Шэньси.",
+                info_address: "Адрес компании",
+                info_phone: "Телефон",
+                info_email: "Электронная почта",
+                info_website: "Веб-сайт",
+                company_address: "№ 190, дорога Кедзи, зона высоких технологий, Сиань, провинция Шэньси",
+                section_values: "Основные ценности",
+                value1_title: "Честность",
+                value1_desc: "Последовательное соблюдение принципов честного бизнеса, установление долгосрочных стабильных отношений с клиентами",
+                value2_title: "Инновации",
+                value2_desc: "Постоянные инвестиции в НИОКР, продвижение технологических инноваций, обеспечение клиентов передовыми продуктами и решениями",
+                value3_title: "Клиент прежде всего",
+                value3_desc: "Ориентация на потребности клиентов, предоставление всесторонней технической поддержки и сервиса",
+                value4_title: "Качество прежде всего",
+                value4_desc: "Строгий контроль качества продукции, гарантия того, что каждое оборудование соответствует высочайшим стандартам",
+                section_history: "История развития",
+                history1_year: "Создание компании",
+                history1_text: "Сианьская компания электротехнологий «Сихэн» официально основана, специализируется на промышленном электроприводе",
+                history2_year: "Разработка продуктов",
+                history2_text: "Успешная разработка серии XTR устройств плавного пуска, получение множества патентов",
+                history3_year: "Расширение рынка",
+                history3_text: "Продукция широко используется в энергетике, горнодобыче, нефтехимии, металлургии, водоочистке",
+                history4_year: "Непрерывные инновации",
+                history4_text: "Постоянный выпуск новых высокопроизводительных продуктов для удовлетворения разнообразных потребностей рынка",
+                section_contact: "Контакты",
+                contact_address: "Адрес",
+                contact_phone: "Телефон",
+                contact_email: "Email",
+                contact_hours: "Часы работы",
+                company_address_text: "№ 190, дорога Кедзи, зона высоких технологий, Сиань",
+                contact_hours_text: "Понедельник - пятница 9:00-18:00",
+                footer_company: "Сианьская компания электротехнологий «Сихэн»",
+                footer_slogan: "Профессиональный поставщик решений для электроприводов",
+                footer_contact: "Тел: 139 1179 7139 | Email: hollychina58@gmail.com",
+                back_to_top: "Наверх"
+            },
+            uz: {
+                logo: "Xiheng Elektr",
+                nav_products: "Mahsulotlar",
+                nav_about: "Biz haqimizda",
+                nav_contact: "Aloqa",
+                breadcrumb_home: "Bosh sahifa",
+                about_title: "Kompaniya haqida",
+                about_subtitle: "Xi'an Xiheng Elektr Texnologiyalari Kompaniyasi - Xitoyning Shaanxey viloyati Xi'an shahrida joylashgan, sanoat elektr yuritma avtomatlashtirish uskunalarini tadqiq qilish va ishlab chiqarishga ixtisoslashgan yuqori texnologiyali korxona.",
+                info_address: "Kompaniya manzili",
+                info_phone: "Telefon",
+                info_email: "Elektron pochta",
+                info_website: "Veb-sayt",
+                company_address: "190-uy, Keji yo'li, Yuqori texnologiyalar zonasi, Xi'an, Shaanxi viloyati",
+                section_values: "Asosiy qadriyatlar",
+                value1_title: "Halollik",
+                value1_desc: "Doimiy ravishda halollikka asoslangan biznes falsafasiga rioya qilish, mijozlar bilan uzoq muddatli barqaror hamkorlik munosabatlarini o'rnatish",
+                value2_title: "Innovatsiyalar",
+                value2_desc: "Ilmiy tadqiqotlarga doimiy sarmoya kiritish, texnologik innovatsiyalarni rag'batlantirish, mijozlarni ilg'or mahsulotlar va yechimlar bilan ta'minlash",
+                value3_title: "Mijoz birinchi",
+                value3_desc: "Mijoz talablariga yo'naltirilgan, keng qamrovli texnik yordam va xizmat ko'rsatish",
+                value4_title: "Sifat birinchi",
+                value4_desc: "Mahsulot sifatini qattiq nazorat qilish, har bir uskunaning eng yuqori standartlarga mos kelishini ta'minlash",
+                section_history: "Rivojlanish tarixi",
+                history1_year: "Kompaniya tashkil etildi",
+                history1_text: "Xi'an Xiheng Elektr Texnologiyalari Kompaniyasi rasman tashkil etildi, sanoat elektr yuritma nazorati sohasiga ixtisoslashgan",
+                history2_year: "Mahsulotlarni ishlab chiqish",
+                history2_text: "XTR seriyali yumshoq ishga tushirgichlarni muvaffaqiyatli ishlab chiqarish, ko'plab patentlar olish",
+                history3_year: "Bozorni kengaytirish",
+                history3_text: "Mahsulotlar elektr energetikasi, konchilik, neft-kimyo, metallurgiya, suv tozalash va boshqa sohalarda keng qo'llaniladi",
+                history4_year: "Doimiy innovatsiyalar",
+                history4_desc: "Bozorining xilma-xil ehtiyojlarini qondirish uchun doimiy ravishda yuqori unumli yangi mahsulotlarni ishga tushirish",
+                section_contact: "Bog'lanish",
+                contact_address: "Manzil",
+                contact_phone: "Telefon",
+                contact_email: "Email",
+                contact_hours: "Ish vaqti",
+                company_address_text: "190-uy, Keji yo'li, Yuqori texnologiyalar zonasi, Xi'an",
+                contact_hours_text: "Dushanba - juma 9:00-18:00",
+                footer_company: "Xi'an Xiheng Elektr Texnologiyalari Kompaniyasi",
+                footer_slogan: "Professional elektr yuritma yechimlari provayderi",
+                footer_contact: "Tel: 139 1179 7139 | Email: hollychina58@gmail.com",
+                back_to_top: "Yuqoriga"
+            }
+        };
+
+        const langConfig = {
+            zh: { flag: '🇨🇳', name: '中文', dir: 'ltr' },
+            en: { flag: '🇬🇧', name: 'English', dir: 'ltr' },
+            ar: { flag: '🇸🇦', name: 'العربية', dir: 'rtl' },
+            ru: { flag: '🇷🇺', name: 'Русский', dir: 'ltr' },
+            uz: { flag: '🇺🇿', name: "O'zbek", dir: 'ltr' }
+        };
+
+        // ==================== 语言切换功能 ====================
+        const langSelector = document.getElementById('langSelector');
+        const langBtn = document.getElementById('langBtn');
+        const langDropdown = document.getElementById('langDropdown');
+        const currentFlag = document.getElementById('currentFlag');
+        const currentLangName = document.getElementById('currentLangName');
+
+        let currentLang = localStorage.getItem('preferredLang') || 'zh';
+
+        function setLanguage(lang) {
+            currentLang = lang;
+            localStorage.setItem('preferredLang', lang);
+
+            document.documentElement.dir = langConfig[lang].dir;
+            document.documentElement.lang = lang;
+
+            currentFlag.textContent = langConfig[lang].flag;
+            currentLangName.textContent = langConfig[lang].name;
+
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[lang] && translations[lang][key]) {
+                    el.textContent = translations[lang][key];
+                }
+            });
+
+            document.querySelectorAll('.lang-option').forEach(option => {
+                option.classList.toggle('active', option.dataset.lang === lang);
+            });
+
+            document.title = translations[lang].footer_company + ' - ' + translations[lang].nav_about;
+        }
+
+        langBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            langDropdown.classList.toggle('open');
+        });
+
+        document.querySelectorAll('.lang-option').forEach(option => {
+            option.addEventListener('click', () => {
+                setLanguage(option.dataset.lang);
+                langDropdown.classList.remove('open');
+            });
+        });
+
+        document.addEventListener('click', () => {
+            langDropdown.classList.remove('open');
+        });
+
+        setLanguage(currentLang);
+
+        // ==================== 滚动显示动画 ====================
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => {
+            revealObserver.observe(el);
+        });
+
+        // ==================== 导航栏滚动效果 ====================
+        const navbar = document.querySelector('.navbar');
+
+        function handleNavbarScroll() {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        }
+
+        window.addEventListener('scroll', handleNavbarScroll, { passive: true });
+
+        // ==================== 回到顶部按钮 ====================
+        const backToTop = document.getElementById('backToTop');
+
+        function handleBackToTopVisibility() {
+            if (window.scrollY > window.innerHeight * 0.5) {
+                backToTop.classList.add('visible');
+            } else {
+                backToTop.classList.remove('visible');
+            }
+        }
+
+        window.addEventListener('scroll', handleBackToTopVisibility, { passive: true });
+
+        backToTop.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        handleNavbarScroll();
+        handleBackToTopVisibility();
+    </script>
+</body>
+</html>
